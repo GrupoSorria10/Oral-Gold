@@ -190,20 +190,30 @@ export function Estrutura() {
           </Surgir>
         </div>
 
-        <div className="mt-16 grid gap-4 sm:gap-6 lg:h-[44rem] lg:grid-cols-12 lg:grid-rows-2">
-          <Surgir className="overflow-hidden rounded-3xl border border-gold/15 lg:col-span-7 lg:row-span-2">
-            <div className="aspect-[4/3] lg:aspect-auto lg:h-full"><Foto src={a} alt="Fachada de unidade Studio Oral Gold" rotulo="recepção" /></div>
-          </Surgir>
-          <Surgir atraso={0.1} className="overflow-hidden rounded-3xl border border-gold/15 lg:col-span-5">
-            <div className="aspect-[16/10] lg:aspect-auto lg:h-full"><Foto src={b} alt="Fachada de unidade Studio Oral Gold" rotulo="consultório" /></div>
-          </Surgir>
-          <Surgir atraso={0.18} className="overflow-hidden rounded-3xl border border-gold/15 lg:col-span-3">
-            <div className="aspect-[16/10] lg:aspect-auto lg:h-full"><Foto src={c} alt="Fachada de unidade Studio Oral Gold" rotulo="sala de espera" /></div>
-          </Surgir>
-          <Surgir atraso={0.26} className="overflow-hidden rounded-3xl border border-gold/15 lg:col-span-2">
-            <div className="aspect-[16/10] lg:aspect-auto lg:h-full"><Foto src={d} alt="Fachada de unidade Studio Oral Gold" rotulo="detalhe" /></div>
-          </Surgir>
-        </div>
+        <ul className="mt-16 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          {[
+            { src: a, pos: "object-[50%_28%]" },
+            { src: b, pos: "object-[42%_50%]" },
+            { src: c, pos: "object-[72%_60%]" },
+            { src: d, pos: "object-[55%_50%]" },
+          ].map((f, i) => (
+            <li key={f.src}>
+              <Surgir atraso={i * 0.08} className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-gold/25 bg-coal">
+                <Foto
+                  src={f.src}
+                  alt="Fachada de unidade Studio Oral Gold"
+                  rotulo="fachada"
+                  className={`${f.pos} brightness-[0.82] saturate-[0.9] transition duration-700 group-hover:scale-[1.04] group-hover:brightness-100 group-hover:saturate-100`}
+                />
+                <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-ink/25" />
+                <span aria-hidden className="pointer-events-none absolute inset-2 rounded-xl border border-gold/20" />
+                <span aria-hidden className="pointer-events-none absolute bottom-4 left-5 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-gold-soft">
+                  Studio Oral Gold
+                </span>
+              </Surgir>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -83,6 +83,11 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  /* folga para o itálico não ser cortado (ex.: o "?" no fim da frase) */
+  padding: 0.08em 0.22em 0.14em 0.06em;
+  margin: -0.08em -0.22em -0.14em -0.06em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   animation: brilho 9s ease-in-out infinite;
 }
 .on-ivory .gold-text {
