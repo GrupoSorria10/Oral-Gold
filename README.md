@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Site Oral Gold
 
-## Getting Started
+Site institucional da Oral Gold. Next.js (App Router) com exportação estática: o resultado de `npm run build` fica na pasta `out/` e pode ser publicado em qualquer hospedagem de arquivos estáticos (ex.: Cloudflare Pages).
 
-First, run the development server:
+## Rodar
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # desenvolvimento, em http://localhost:3000
+npm run build   # gera a pasta out/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Onde editar o conteúdo
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| O quê | Arquivo |
+| --- | --- |
+| WhatsApp, Instagram, domínio, CNPJ, Tag Manager, fotos principais, textos de marca, números e história | `src/content/site.ts` |
+| Unidades (nome, cidade, endereço, mapa, foto, horário) | `src/content/unidades.ts` |
+| Casos e depoimentos (capa e link do Instagram) | `src/content/casos.ts` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Fotos vão na pasta `public/` (de preferência em WebP) e são referenciadas pelo caminho, por exemplo `/unidades/setor-bueno.webp`.
 
-## Learn More
+Tudo o que estiver vazio aparece no site com a marca **"A preencher"**. Para listar o que falta, procure por `A preencher` no site ou por campos vazios (`""`, `null`) nos arquivos acima.
 
-To learn more about Next.js, take a look at the following resources:
+## Estrutura
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app/` — páginas: início, `/historia`, `/clinicas/[slug]`, `/trabalhe-conosco`, `/fale-conosco`, `/privacidade`, `/cookies`.
+- `src/components/Secoes.tsx` — seções da página inicial.
+- `src/components/` — topo, rodapé, buscador de unidades, casos, animações.
+- `src/app/globals.css` — cores, fontes, botões e efeitos.
