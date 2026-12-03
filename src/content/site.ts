@@ -42,6 +42,10 @@ export const site = {
   },
 };
 
+/** Prefixa arquivos de /public com a subpasta de publicação, quando houver. */
+export const arquivo = (caminho: string) =>
+  caminho.startsWith("/") ? `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${caminho}` : caminho;
+
 export const mensagens = {
   agendar: "Olá! Vim pelo site do Studio Oral Gold e gostaria de agendar uma avaliação.",
   tratamento: (nome: string) =>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { casos } from "@/content/casos";
-import { diferenciais, linkInstagram, linkWhatsApp, mensagens, numerosHistoria, site, tratamentos } from "@/content/site";
+import { arquivo, diferenciais, linkInstagram, linkWhatsApp, mensagens, numerosHistoria, site, tratamentos } from "@/content/site";
 import { cidades, unidades } from "@/content/unidades";
 import { Foto, Pendente, TituloSecao } from "./Base";
 import { Casos } from "./Casos";
@@ -19,7 +19,7 @@ export function Destaque() {
       {foto && (
         <Paralaxe className="absolute inset-0 lg:hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={foto} alt="" className="h-full w-full object-cover object-top" />
+          <img src={arquivo(foto)} alt="" className="h-full w-full object-cover object-top" />
         </Paralaxe>
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-ink/35 lg:bg-gradient-to-r lg:from-ink lg:via-ink/70 lg:to-transparent" />
@@ -65,7 +65,7 @@ export function Destaque() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2.2rem] shadow-[0_50px_120px_-40px_rgba(201,162,75,.45)]">
               <Paralaxe className="h-full w-full">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={foto} alt="Fachada de uma unidade Studio Oral Gold" className="h-full w-full scale-105 object-cover" />
+                <img src={arquivo(foto)} alt="Fachada de uma unidade Studio Oral Gold" className="h-full w-full scale-105 object-cover" />
               </Paralaxe>
               <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
               <div className="absolute inset-x-5 bottom-5 flex items-center justify-between rounded-2xl border border-gold/25 bg-ink/60 px-5 py-4 backdrop-blur-md">

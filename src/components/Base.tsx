@@ -1,4 +1,4 @@
-import { site } from "@/content/site";
+import { arquivo, site } from "@/content/site";
 
 /** Marca visível de conteúdo que ainda precisa ser enviado. */
 export function Pendente({ o = "" }: { o?: string }) {
@@ -8,7 +8,7 @@ export function Pendente({ o = "" }: { o?: string }) {
 export function Logo({ className = "" }: { className?: string }) {
   if (site.fotos.logo) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={site.fotos.logo} alt={site.nome} className={`h-10 w-auto ${className}`} />;
+    return <img src={arquivo(site.fotos.logo)} alt={site.nome} className={`h-10 w-auto ${className}`} />;
   }
   // Letreiro provisório, inspirado na fachada; trocar pelo arquivo oficial do logo.
   return (
@@ -45,7 +45,7 @@ export function Foto({
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={src}
+        src={arquivo(src)}
         alt={alt}
         loading={prioridade ? "eager" : "lazy"}
         className={`h-full w-full object-cover ${className}`}
