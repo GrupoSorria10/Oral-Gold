@@ -4,6 +4,7 @@ import "@fontsource-variable/manrope";
 import "./globals.css";
 import { Flutuantes } from "@/components/Flutuantes";
 import { Rodape } from "@/components/Rodape";
+import { Lanterna } from "@/components/Lanterna";
 import { Topo } from "@/components/Topo";
 import { linkInstagram, site } from "@/content/site";
 
@@ -41,10 +42,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Pular para o conteúdo
         </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <span className="progresso" aria-hidden />
         <Topo />
         <main id="conteudo">{children}</main>
         <Rodape />
         <Flutuantes />
+        <Lanterna />
       </body>
     </html>
   );

@@ -1,18 +1,16 @@
-import { Carreiras, ChamadaFinal, Destaque, Diferenciais, Estrutura, Faixa, Historia, Sac, SecaoCasos, SecaoUnidades, Tratamentos } from "@/components/Secoes";
+import { ChamadaFinal, Contato, Destaque, Diferenciais, Estrutura, Faixa, SecaoCasos, SecaoUnidades, Tratamentos } from "@/components/Secoes";
 
 export default function Inicio() {
   return (
     <>
       <Destaque />
       <Faixa />
-      <Diferenciais />
       <Tratamentos />
-      <Estrutura />
-      <Historia />
-      <SecaoUnidades />
       <SecaoCasos />
-      <Carreiras />
-      <Sac />
+      <Estrutura />
+      <Diferenciais />
+      <SecaoUnidades />
+      <Contato />
       <ChamadaFinal />
     </>
   );

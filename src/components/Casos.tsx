@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Caso } from "@/content/casos";
+import { arquivo } from "@/content/site";
 import { Foto, Pendente } from "./Base";
 import { IconeFechar, IconePlay } from "./Icones";
 
@@ -24,16 +25,20 @@ export function Casos({ casos }: { casos: Caso[] }) {
   return (
     <>
       <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-        {casos.map((c, i) => (
-          <li key={c.id} className={i % 2 === 1 ? "lg:mt-12" : ""}>
+        {casos.map((c) => (
+          <li key={c.id} className="deriva">
             <button
               type="button"
               onClick={() => setAberto(c)}
-              className="card card-hover group relative block aspect-[9/14] w-full overflow-hidden text-left"
+              className="card card-hover brilho-passa group relative block aspect-[9/14] w-full overflow-hidden text-left"
               aria-label={`${c.tipo === "video" ? "Assistir" : "Ver"} ${c.titulo}`}
             >
               <div className="h-full w-full transition-transform duration-[1200ms] ease-out group-hover:scale-105">
-                <Foto src={c.capa} alt={c.titulo} rotulo={`capa ${c.titulo}`} />
+                {c.video ? (
+                  <video src={arquivo(c.video)} poster={c.capa ? arquivo(c.capa) : undefined} muted loop playsInline autoPlay preload="metadata" className="h-full w-full object-cover" />
+                ) : (
+                  <Foto src={c.capa} alt={c.titulo} rotulo={`capa ${c.titulo}`} />
+                )}
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
               {c.tipo === "video" && (
@@ -56,7 +61,9 @@ export function Casos({ casos }: { casos: Caso[] }) {
             <button type="button" autoFocus onClick={() => setAberto(null)} aria-label="Fechar" className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-ink/80 text-gold-soft">
               <IconeFechar />
             </button>
-            {aberto.instagramUrl ? (
+            {aberto.video ? (
+              <video src={arquivo(aberto.video)} controls autoPlay playsInline className="max-h-[82vh] w-full bg-black" />
+            ) : aberto.instagramUrl ? (
               <iframe src={embed(aberto.instagramUrl)} title={aberto.titulo} className="h-[78vh] w-full bg-white" loading="lazy" allow="encrypted-media" />
             ) : (
               <div className="flex aspect-[9/14] flex-col items-center justify-center gap-4 p-8 text-center">

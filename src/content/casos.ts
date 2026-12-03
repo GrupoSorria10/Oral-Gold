@@ -6,6 +6,8 @@ export type Caso = {
   capa: string;
   /** Link da publicação no Instagram (ex.: "https://www.instagram.com/reel/XXXX/"). */
   instagramUrl: string;
+  /** Arquivo de vídeo em /public (ex.: "/videos/caso-1.mp4"). Se existir, toca no próprio site. */
+  video?: string;
 };
 
 /** Espaços reservados: substituir por casos reais, divulgados com autorização. */

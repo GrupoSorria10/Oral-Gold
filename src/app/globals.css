@@ -149,10 +149,16 @@ body {
   inset: 0;
   background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
   transform: translateX(-120%);
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: lampejo 5.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
-.btn-gold:hover::after {
-  transform: translateX(120%);
+@keyframes lampejo {
+  0%,
+  72% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
 }
 .btn-gold:hover {
   box-shadow:
@@ -339,7 +345,201 @@ body {
   line-height: 1.8;
 }
 
+/* ---------- Movimento extra ---------- */
+
+/* Barra dourada de progresso da leitura */
+.progresso {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--color-gold-deep), var(--color-gold), #fff3cf);
+  pointer-events: none;
+}
+
+/* Brilho que acompanha o cursor */
+.lanterna {
+  position: fixed;
+  left: -18rem;
+  top: -18rem;
+  z-index: 30;
+  width: 36rem;
+  height: 36rem;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(201, 162, 75, 0.13), rgba(201, 162, 75, 0) 62%);
+  transition:
+    opacity 0.6s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Foto da abertura em movimento lento */
+.kenburns {
+  animation: kenburns 22s ease-in-out infinite alternate;
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.16) translate3d(-1.5%, -2%, 0);
+  }
+}
+.flutua {
+  animation: flutua 9s ease-in-out infinite;
+}
+@keyframes flutua {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+/* Pontos de luz subindo na abertura */
+.poeira {
+  position: absolute;
+  bottom: -2%;
+  border-radius: 999px;
+  background: #f3dfa8;
+  box-shadow: 0 0 10px 2px rgba(234, 213, 156, 0.55);
+  opacity: 0;
+  animation: poeira linear infinite;
+}
+@keyframes poeira {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(2.5rem, -92vh, 0);
+    opacity: 0;
+  }
+}
+
+/* Faixa de luz que cruza o cartão ao passar o mouse */
+.brilho-passa {
+  overflow: hidden;
+}
+.brilho-passa::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(234, 213, 156, 0.16) 50%, transparent 65%);
+  transform: translateX(-130%);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.brilho-passa:hover::before {
+  transform: translateX(130%);
+}
+
+.anel-pulsa {
+  translate: -50% -50%;
+  animation: pulsar 5s ease-in-out infinite;
+}
+@keyframes pulsar {
+  0%,
+  100% {
+    scale: 1;
+    opacity: 0.9;
+  }
+  50% {
+    scale: 1.09;
+    opacity: 0.35;
+  }
+}
+
+/* Efeitos ligados à rolagem (navegadores que suportam) */
+@supports (animation-timeline: view()) {
+  .progresso {
+    animation: progresso linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes progresso {
+    to {
+      transform: scaleX(1);
+    }
+  }
+  .revela {
+    animation: revela linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 38%;
+  }
+  @keyframes revela {
+    from {
+      clip-path: inset(0 0 100% 0);
+      scale: 1.18;
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+      scale: 1;
+    }
+  }
+  .deriva {
+    animation: deriva linear both;
+    animation-timeline: view();
+  }
+  .deriva:nth-child(even) {
+    animation-name: deriva-b;
+  }
+  @keyframes deriva {
+    from {
+      translate: 0 22px;
+    }
+    to {
+      translate: 0 -22px;
+    }
+  }
+  @keyframes deriva-b {
+    from {
+      translate: 0 -14px;
+    }
+    to {
+      translate: 0 14px;
+    }
+  }
+  .eyebrow::before {
+    transform-origin: 0 50%;
+    animation: tracar linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+  @keyframes tracar {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .kenburns,
+  .flutua,
+  .poeira,
+  .anel-pulsa,
+  .revela,
+  .deriva,
+  .eyebrow::before,
+  .btn-gold::after {
+    animation: none;
+  }
+  .poeira,
+  .lanterna {
+    display: none;
+  }
   html {
     scroll-behavior: auto;
   }
