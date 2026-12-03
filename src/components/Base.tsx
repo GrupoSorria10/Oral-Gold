@@ -1,5 +1,4 @@
 import { site } from "@/content/site";
-import { Losango } from "./Icones";
 
 /** Marca visível de conteúdo que ainda precisa ser enviado. */
 export function Pendente({ o = "" }: { o?: string }) {
@@ -11,11 +10,19 @@ export function Logo({ className = "" }: { className?: string }) {
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={site.fotos.logo} alt={site.nome} className={`h-10 w-auto ${className}`} />;
   }
+  // Letreiro provisório, inspirado na fachada; trocar pelo arquivo oficial do logo.
   return (
-    <span className={`inline-flex items-center gap-2.5 font-display text-[1.55rem] leading-none tracking-[0.22em] ${className}`}>
-      <span className="font-medium">ORAL</span>
-      <Losango className="text-gold" />
-      <span className="gold-text font-semibold">GOLD</span>
+    <span className={`inline-flex items-center gap-3 font-sans leading-none ${className}`} aria-label={site.nome}>
+      <span aria-hidden className="relative text-[1.9rem] font-extralight tracking-[-0.12em]">
+        S<span className="relative z-10 font-normal text-gold">O</span>G
+      </span>
+      <span aria-hidden className="flex flex-col border-l border-gold/30 pl-3">
+        <span className="text-[0.5rem] font-bold tracking-[0.42em] opacity-80">STUDIO</span>
+        <span className="mt-1 text-[1.12rem] tracking-[0.06em]">
+          <span className="font-light">ORAL</span>
+          <span className="font-extrabold">GOLD</span>
+        </span>
+      </span>
     </span>
   );
 }
@@ -52,7 +59,7 @@ export function Foto({
       className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-[radial-gradient(120%_90%_at_20%_10%,#3a2f1a_0%,#1b1710_45%,#0b0906_100%)] ${className}`}
     >
       <span className="anel left-1/2 top-1/2 h-[70%] aspect-square -translate-x-1/2 -translate-y-1/2" />
-      <span className="absolute font-display text-[5rem] leading-none text-gold/15 select-none">OG</span>
+      <span className="absolute font-sans text-[4rem] font-extralight leading-none tracking-[-0.1em] text-gold/15 select-none">SOG</span>
       <span className="pendente pendente-escura absolute bottom-4 left-4">Foto a enviar: {rotulo}</span>
     </div>
   );

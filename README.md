@@ -1,6 +1,6 @@
-# Site Oral Gold
+# Site Studio Oral Gold
 
-Site institucional da Oral Gold. Next.js (App Router) com exportação estática: o resultado de `npm run build` fica na pasta `out/` e pode ser publicado em qualquer hospedagem de arquivos estáticos (ex.: Cloudflare Pages).
+Site institucional do Studio Oral Gold. Next.js (App Router) com exportação estática: o resultado de `npm run build` fica na pasta `out/` e pode ser publicado em qualquer hospedagem de arquivos estáticos (ex.: Cloudflare Pages).
 
 ## Rodar
 

@@ -6,13 +6,13 @@ import { historia } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Nossa história",
-  description: "Conheça a trajetória da Oral Gold e os valores que inspiram o nosso cuidado.",
+  description: "Conheça a trajetória do Studio Oral Gold e os valores que inspiram o nosso cuidado.",
 };
 
 export default function Historia() {
   return (
     <>
-      <CapaInterna sobre="Nossa história" texto={historia.resumo || <Pendente o="resumo da história da Oral Gold" />}>
+      <CapaInterna sobre="Nossa história" texto={historia.resumo || <Pendente o="resumo da história do Studio Oral Gold" />}>
         Uma história construída <em className="gold-text italic">sorriso a sorriso.</em>
       </CapaInterna>
 
@@ -27,7 +27,7 @@ export default function Historia() {
             <div className="card mt-10 p-10">
               <Pendente o="marcos da história (ano, título e texto de cada etapa)" />
               <p className="mt-4 leading-relaxed text-mist">
-                Aqui entra a linha do tempo da Oral Gold: fundação, novas unidades e conquistas, cada uma com ano, título e um parágrafo.
+                Aqui entra a linha do tempo do Studio Oral Gold: fundação, novas unidades e conquistas, cada uma com ano, título e um parágrafo.
               </p>
             </div>
           ) : (

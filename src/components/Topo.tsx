@@ -37,16 +37,16 @@ export function Topo() {
         }`}
       >
         <div className={`mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 transition-all duration-500 sm:px-8 ${rolou ? "h-16" : "h-20"}`}>
-          <Link href="/" aria-label="Oral Gold — início" className="shrink-0">
+          <Link href="/" aria-label="Studio Oral Gold — início" className="shrink-0">
             <Logo />
           </Link>
 
-          <nav aria-label="Principal" className="hidden items-center gap-7 xl:flex">
+          <nav aria-label="Principal" className="hidden items-center gap-6 xl:flex">
             {menu.slice(1).map((m) => (
               <Link
                 key={m.href}
                 href={m.href}
-                className="text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-ivory/75 transition-colors hover:text-gold-soft"
+                className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ivory/75 transition-colors hover:text-gold-soft"
               >
                 {m.rotulo}
               </Link>
@@ -92,7 +92,7 @@ export function Topo() {
               key={m.href}
               href={m.href}
               onClick={() => setAberto(false)}
-              className="display border-b border-gold/10 py-3.5 text-4xl transition-all duration-500 hover:text-gold-soft"
+              className="display border-b border-gold/10 py-3 text-[2rem] transition-all duration-500 hover:text-gold-soft"
               style={{ transitionDelay: aberto ? `${80 + i * 45}ms` : "0ms", transform: aberto ? "none" : "translateY(14px)", opacity: aberto ? 1 : 0 }}
             >
               {m.rotulo}

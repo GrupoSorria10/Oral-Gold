@@ -55,10 +55,10 @@ export function Unidades({ unidades, cidades }: { unidades: Unidade[]; cidades: 
         {lista.length === 1 ? "1 unidade encontrada" : `${lista.length} unidades encontradas`}
       </p>
 
-      <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-6 grid gap-6 md:grid-cols-2">
         {lista.map((u) => (
           <li key={u.slug} className="card card-hover group flex flex-col overflow-hidden">
-            <Link href={`/clinicas/${u.slug}/`} className="relative block aspect-[4/3] overflow-hidden" aria-label={`Ver a unidade ${u.nome}`}>
+            <Link href={`/clinicas/${u.slug}/`} className="relative block aspect-[16/10] overflow-hidden" aria-label={`Ver a unidade ${u.nome}`}>
               <div className="h-full w-full transition-transform duration-[1200ms] ease-out group-hover:scale-105">
                 <Foto src={u.foto} alt={`Fachada da unidade ${u.nome}`} rotulo={`fachada ${u.nome}`} />
               </div>

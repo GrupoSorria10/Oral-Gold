@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { casos } from "@/content/casos";
-import { diferenciais, linkInstagram, linkWhatsApp, mensagens, numerosHistoria, site } from "@/content/site";
+import { diferenciais, linkInstagram, linkWhatsApp, mensagens, numerosHistoria, site, tratamentos } from "@/content/site";
 import { cidades, unidades } from "@/content/unidades";
 import { Foto, Pendente, TituloSecao } from "./Base";
 import { Casos } from "./Casos";
@@ -11,52 +11,73 @@ import { Unidades } from "./Unidades";
 const caixa = "mx-auto max-w-7xl px-5 sm:px-8";
 
 export function Destaque() {
+  const foto = site.fotos.destaque;
   return (
-    <section className="grain relative flex min-h-[100svh] items-end overflow-hidden pb-14 pt-32 sm:items-center sm:pb-24">
-      <Paralaxe className="absolute inset-0">
-        {site.fotos.destaque ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={site.fotos.destaque} alt="" className="h-full w-full object-cover" />
-        ) : (
-          <div className="h-full w-full bg-[radial-gradient(90%_70%_at_78%_30%,#3b2f17_0%,#17130c_45%,#0b0906_100%)]" />
-        )}
-      </Paralaxe>
-      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/10" />
-      <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-ink to-transparent" />
-      <span className="aura -right-40 top-10 h-[34rem] w-[34rem] opacity-60" />
-      <span className="aura -left-52 bottom-0 h-[26rem] w-[26rem] opacity-30 [animation-delay:-6s]" />
-      <span className="anel anel-gira right-[-12rem] top-1/2 hidden h-[46rem] w-[46rem] -translate-y-1/2 lg:block" />
-      <span className="anel right-[-6rem] top-1/2 hidden h-[34rem] w-[34rem] -translate-y-1/2 lg:block" />
-      {!site.fotos.destaque && (
-        <span className="pendente absolute right-5 top-28 sm:right-8">Foto a enviar: destaque em tela cheia</span>
+    <section className="grain relative flex min-h-[100svh] items-end overflow-hidden pb-14 pt-32 sm:pb-20 lg:items-center lg:pb-24">
+      {/* Fundo: no celular a foto ocupa a tela; no computador ela vai para a moldura ao lado */}
+      <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_78%_30%,#3b2f17_0%,#17130c_45%,#0b0906_100%)]" />
+      {foto && (
+        <Paralaxe className="absolute inset-0 lg:hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={foto} alt="" className="h-full w-full object-cover object-top" />
+        </Paralaxe>
       )}
+      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-ink/35 lg:bg-gradient-to-r lg:from-ink lg:via-ink/70 lg:to-transparent" />
+      <span className="aura -right-40 top-10 hidden h-[34rem] w-[34rem] opacity-60 lg:block" />
+      <span className="aura -left-52 bottom-0 h-[26rem] w-[26rem] opacity-30 [animation-delay:-6s]" />
+      <span className="anel anel-gira right-[-14rem] top-1/2 hidden h-[52rem] w-[52rem] -translate-y-1/2 lg:block" />
+      {!foto && <span className="pendente absolute right-5 top-28 sm:right-8">Foto a enviar: destaque</span>}
 
-      <div className={`${caixa} relative w-full`}>
-        <Surgir y={16}>
-          <p className="eyebrow">Bem-vindo à Oral Gold</p>
-        </Surgir>
-        <TituloRevela
-          className="display mt-6 max-w-4xl text-[3.4rem] sm:text-7xl lg:text-[6.5rem]"
-          linhas={[
-            <>O seu sorriso,</>,
-            <>em seu <em className="gold-text block pr-3 font-medium italic sm:inline">padrão ouro.</em></>,
-          ]}
-        />
-        <Surgir atraso={0.55}>
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-ivory/75">
-            Odontologia de alto padrão, com atendimento reservado e um plano feito para você. Encontre a unidade mais próxima e fale com a nossa central.
-          </p>
-        </Surgir>
-        <Surgir atraso={0.7}>
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-            <a href={linkWhatsApp(mensagens.agendar)} target="_blank" rel="noopener" className="btn btn-gold">
-              <IconeWhatsApp width={18} height={18} /> Agendar avaliação
-            </a>
-            <Link href="/#unidades" className="btn btn-ghost">
-              Encontrar minha unidade <IconeSeta />
-            </Link>
-          </div>
-        </Surgir>
+      <div className={`${caixa} relative grid w-full items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]`}>
+        <div>
+          <Surgir y={16}>
+            <p className="eyebrow">Studio Oral Gold</p>
+          </Surgir>
+          <TituloRevela
+            className="display mt-6 text-[3.3rem] sm:text-7xl xl:text-[6.2rem]"
+            linhas={[
+              <>O seu sorriso,</>,
+              <>em seu</>,
+              <em key="e" className="gold-text pr-3 font-medium italic">padrão ouro.</em>,
+            ]}
+          />
+          <Surgir atraso={0.6}>
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-ivory/80">
+              Odontologia de alto padrão, com atendimento reservado e um plano feito para você. Encontre a unidade mais próxima e fale com a nossa central.
+            </p>
+          </Surgir>
+          <Surgir atraso={0.75}>
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <a href={linkWhatsApp(mensagens.agendar)} target="_blank" rel="noopener" className="btn btn-gold">
+                <IconeWhatsApp width={18} height={18} /> Agendar avaliação
+              </a>
+              <Link href="/#unidades" className="btn btn-ghost">
+                Encontrar minha unidade <IconeSeta />
+              </Link>
+            </div>
+          </Surgir>
+        </div>
+
+        {foto && (
+          <Surgir atraso={0.35} y={48} className="relative hidden lg:block">
+            <span className="absolute -inset-3 rounded-[2.6rem] border border-gold/25" />
+            <span className="absolute -bottom-8 -left-8 h-32 w-32 rounded-full border border-gold/40" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2.2rem] shadow-[0_50px_120px_-40px_rgba(201,162,75,.45)]">
+              <Paralaxe className="h-full w-full">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={foto} alt="Fachada de uma unidade Studio Oral Gold" className="h-full w-full scale-105 object-cover" />
+              </Paralaxe>
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
+              <div className="absolute inset-x-5 bottom-5 flex items-center justify-between rounded-2xl border border-gold/25 bg-ink/60 px-5 py-4 backdrop-blur-md">
+                <span>
+                  <span className="block text-[0.62rem] font-bold uppercase tracking-[0.26em] text-gold">Studio Oral Gold</span>
+                  <span className="display mt-1 block text-2xl">Você merece o melhor cuidado.</span>
+                </span>
+                <Losango className="shrink-0 text-gold" />
+              </div>
+            </div>
+          </Surgir>
+        )}
       </div>
     </section>
   );
@@ -87,7 +108,7 @@ export function Diferenciais() {
     <section className="relative bg-ink py-24 sm:py-32">
       <div className={caixa}>
         <Surgir>
-          <TituloSecao sobre="A experiência Oral Gold" texto="Informações claras, localização fácil e contato direto com a nossa equipe, do primeiro contato ao acompanhamento.">
+          <TituloSecao sobre="A experiência Studio Oral Gold" texto="Informações claras, localização fácil e contato direto com a nossa equipe, do primeiro contato ao acompanhamento.">
             Cuidar do sorriso <em className="gold-text italic">começa pela forma de receber.</em>
           </TituloSecao>
         </Surgir>
@@ -107,6 +128,48 @@ export function Diferenciais() {
   );
 }
 
+export function Tratamentos() {
+  return (
+    <section id="tratamentos" className="on-ivory relative bg-ivory py-24 text-espresso sm:py-32">
+      <div className={caixa}>
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+          <Surgir className="lg:sticky lg:top-32 lg:self-start">
+            <TituloSecao sobre="Tratamentos" texto="Do cuidado do dia a dia à transformação completa do sorriso. A indicação certa para você começa em uma avaliação.">
+              Tudo o que o seu sorriso <em className="gold-text italic">precisa.</em>
+            </TituloSecao>
+            <a href={linkWhatsApp(mensagens.agendar)} target="_blank" rel="noopener" className="btn btn-dark mt-10">
+              <IconeWhatsApp width={18} height={18} /> Agendar avaliação
+            </a>
+          </Surgir>
+          <ul className="border-t border-gold-deep/30">
+            {tratamentos.map((t, i) => (
+              <li key={t.nome}>
+                <Surgir atraso={Math.min(i, 5) * 0.05} y={18}>
+                  <a
+                    href={linkWhatsApp(mensagens.tratamento(t.nome.toLowerCase()))}
+                    target="_blank"
+                    rel="noopener"
+                    className="group flex items-center gap-5 border-b border-gold-deep/30 py-6 transition-all duration-500 hover:bg-white/60 hover:px-5 sm:gap-8"
+                  >
+                    <span className="w-8 shrink-0 font-display text-xl text-gold-deep/70">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="flex-1">
+                      <span className="display block text-3xl sm:text-4xl">{t.nome}</span>
+                      <span className="mt-1.5 block text-sm opacity-65 sm:text-base">{t.texto}</span>
+                    </span>
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-deep/40 text-gold-deep transition-all duration-500 group-hover:bg-espresso group-hover:text-gold-soft">
+                      <IconeSeta />
+                    </span>
+                  </a>
+                </Surgir>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Estrutura() {
   const [a, b, c, d] = site.fotos.estrutura;
   return (
@@ -121,24 +184,24 @@ export function Estrutura() {
           </Surgir>
           <Surgir atraso={0.15}>
             <p className="text-lg leading-relaxed text-ivory/70">
-              Cada detalhe dos nossos espaços foi pensado para que você se sinta bem recebido. Conheça os ambientes e encontre a unidade Oral Gold ideal para a sua rotina.
+              Cada detalhe dos nossos espaços foi pensado para que você se sinta bem recebido. Conheça as nossas unidades e encontre a mais conveniente para a sua rotina.
             </p>
             <Link href="/#unidades" className="link-gold mt-7">Conheça nossas unidades <IconeSeta /></Link>
           </Surgir>
         </div>
 
-        <div className="mt-16 grid gap-4 sm:gap-6 lg:grid-cols-12 lg:grid-rows-2">
+        <div className="mt-16 grid gap-4 sm:gap-6 lg:h-[44rem] lg:grid-cols-12 lg:grid-rows-2">
           <Surgir className="overflow-hidden rounded-3xl border border-gold/15 lg:col-span-7 lg:row-span-2">
-            <div className="aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[34rem]"><Foto src={a} alt="Recepção da Oral Gold" rotulo="recepção" /></div>
+            <div className="aspect-[4/3] lg:aspect-auto lg:h-full"><Foto src={a} alt="Fachada de unidade Studio Oral Gold" rotulo="recepção" /></div>
           </Surgir>
           <Surgir atraso={0.1} className="overflow-hidden rounded-3xl border border-gold/15 lg:col-span-5">
-            <div className="aspect-[16/10]"><Foto src={b} alt="Consultório da Oral Gold" rotulo="consultório" /></div>
+            <div className="aspect-[16/10] lg:aspect-auto lg:h-full"><Foto src={b} alt="Fachada de unidade Studio Oral Gold" rotulo="consultório" /></div>
           </Surgir>
           <Surgir atraso={0.18} className="overflow-hidden rounded-3xl border border-gold/15 lg:col-span-3">
-            <div className="aspect-[16/10] lg:aspect-auto lg:h-full"><Foto src={c} alt="Sala de espera da Oral Gold" rotulo="sala de espera" /></div>
+            <div className="aspect-[16/10] lg:aspect-auto lg:h-full"><Foto src={c} alt="Fachada de unidade Studio Oral Gold" rotulo="sala de espera" /></div>
           </Surgir>
           <Surgir atraso={0.26} className="overflow-hidden rounded-3xl border border-gold/15 lg:col-span-2">
-            <div className="aspect-[16/10] lg:aspect-auto lg:h-full"><Foto src={d} alt="Detalhe do ambiente" rotulo="detalhe" /></div>
+            <div className="aspect-[16/10] lg:aspect-auto lg:h-full"><Foto src={d} alt="Fachada de unidade Studio Oral Gold" rotulo="detalhe" /></div>
           </Surgir>
         </div>
       </div>
@@ -169,7 +232,7 @@ export function Historia() {
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <div>
             <Surgir>
-              <TituloSecao sobre="Nossa história" texto="Por trás de cada unidade existe uma trajetória de dedicação e vontade de oferecer o melhor cuidado odontológico. Conheça a história da Oral Gold e os valores que nos inspiram.">
+              <TituloSecao sobre="Nossa história" texto="Por trás de cada unidade existe uma trajetória de dedicação e vontade de oferecer o melhor cuidado odontológico. Conheça a história do Studio Oral Gold e os valores que nos inspiram.">
                 Uma história construída <em className="gold-text italic">sorriso a sorriso.</em>
               </TituloSecao>
             </Surgir>
@@ -179,7 +242,7 @@ export function Historia() {
           </div>
           <Surgir atraso={0.1} className="relative">
             <div className="aspect-[4/5] overflow-hidden rounded-[2rem] sm:aspect-[5/4] lg:aspect-[4/5]">
-              <Foto src={site.fotos.historia} alt="Equipe da Oral Gold" rotulo="equipe ou fachada" />
+              <Foto src={site.fotos.historia} alt="Fachada de unidade Studio Oral Gold" rotulo="equipe ou fachada" />
             </div>
             <span className="absolute -right-5 -top-5 hidden h-28 w-28 rounded-full border border-gold-deep/50 sm:block" />
           </Surgir>
@@ -197,12 +260,12 @@ export function SecaoUnidades() {
       <div className={`${caixa} relative`}>
         <Surgir>
           <TituloSecao sobre="Onde estamos" texto="Busque por cidade, bairro ou nome da unidade. Depois, abra a rota ou agende sua avaliação.">
-            Encontre a Oral Gold <em className="gold-text italic">mais perto de você.</em>
+            Encontre a unidade <em className="gold-text italic">mais perto de você.</em>
           </TituloSecao>
         </Surgir>
         <Surgir atraso={0.12} className="mt-12">
           {unidades.some((u) => u.pendente) && (
-            <p className="mb-6"><Pendente o="lista real de unidades (as abaixo são exemplos)" /></p>
+            <p className="mb-6"><Pendente o="nome, cidade, endereço, mapa e horário de cada unidade" /></p>
           )}
           <Unidades unidades={unidades} cidades={cidades()} />
         </Surgir>
@@ -255,7 +318,7 @@ export function Carreiras() {
       <div className={caixa}>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:items-center">
           <Surgir>
-            <TituloSecao sobre="Faça parte do time" texto="Escolha o seu perfil e manifeste interesse em oportunidades na Oral Gold.">
+            <TituloSecao sobre="Faça parte do time" texto="Escolha o seu perfil e manifeste interesse em oportunidades no Studio Oral Gold.">
               Trabalhe <em className="gold-text italic">com a gente.</em>
             </TituloSecao>
             <Link href="/trabalhe-conosco/" className="link-gold mt-8">Saiba mais <IconeSeta /></Link>

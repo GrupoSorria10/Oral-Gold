@@ -3,7 +3,7 @@ import { CapaInterna, ChamadaFinal, Sac } from "@/components/Secoes";
 
 export const metadata: Metadata = {
   title: "Fale conosco",
-  description: "Agendamento, elogios, reclamações e outros assuntos: fale com a equipe da Oral Gold.",
+  description: "Agendamento, elogios, reclamações e outros assuntos: fale com a equipe do Studio Oral Gold.",
 };
 
 export default function FaleConosco() {

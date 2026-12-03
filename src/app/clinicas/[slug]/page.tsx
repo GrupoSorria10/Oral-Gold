@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!u) return {};
   return {
     title: `${u.nome} · ${u.cidade}`,
-    description: `Oral Gold ${u.nome}, em ${u.cidade}. Veja o endereço, abra a rota e agende sua avaliação pelo WhatsApp.`,
+    description: `Studio Oral Gold ${u.nome}, em ${u.cidade}. Veja o endereço, abra a rota e agende sua avaliação pelo WhatsApp.`,
   };
 }
 
@@ -43,12 +43,12 @@ export default async function PaginaUnidade({ params }: Props) {
         <span className="aura -right-40 -top-20 h-[32rem] w-[32rem] opacity-40" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
           <Surgir>
-            <Link href="/#unidades" className="link-gold !text-ivory/60">← Todas as unidades</Link>
-            <p className="eyebrow mt-8">{u.cidade}</p>
+            <div><Link href="/#unidades" className="link-gold !text-ivory/60">← Todas as unidades</Link></div>
+            <p className="eyebrow mt-8">Studio Oral Gold · {u.cidade}</p>
             <h1 className="display mt-5 text-6xl sm:text-7xl">
-              Oral Gold <em className="gold-text italic">{u.nome}</em>
+              Unidade <em className="gold-text italic">{u.nome.replace(/^Unidade /, "")}</em>
             </h1>
-            {u.pendente && <p className="mt-5"><Pendente o="dados reais desta unidade" /></p>}
+            {u.pendente && <p className="mt-5"><Pendente o="confirmar os dados desta unidade" /></p>}
 
             <ul className="mt-9 space-y-5 text-lg text-ivory/80">
               <li className="flex gap-4">

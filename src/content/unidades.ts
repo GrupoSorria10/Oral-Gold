@@ -6,48 +6,60 @@ export type Unidade = {
   endereco: string;
   /** Link do Google Maps para "Ver rota". */
   mapa: string;
-  /** Caminho da foto em /public (ex.: "/unidades/setor-bueno.webp"). */
+  /** Caminho da foto em /public (ex.: "/fotos/fachada-x.webp"). */
   foto: string;
   horario: string;
-  /** true = dados de exemplo, ainda não recebidos. */
+  /** true = ainda há dados desta unidade a confirmar ou preencher. */
   pendente?: boolean;
 };
 
 /**
- * Lista de unidades. As três abaixo são ESPAÇOS RESERVADOS para mostrar o
- * funcionamento da busca; substituir pelos dados reais da Oral Gold.
+ * Unidades montadas a partir das fotos de fachada recebidas.
+ * Nomes, cidades, endereços, mapas e horários ainda precisam ser informados.
+ * O endereço de Ceilândia foi lido da placa na foto ("CNM 1 Bloco G") e deve ser confirmado.
  */
 export const unidades: Unidade[] = [
   {
     slug: "unidade-1",
     nome: "Unidade 1",
-    cidade: "Cidade A",
+    cidade: "Cidade a confirmar",
     bairro: "",
     endereco: "",
     mapa: "",
-    foto: "",
+    foto: "/fotos/fachada-espelhada.webp",
     horario: "",
     pendente: true,
   },
   {
-    slug: "unidade-2",
-    nome: "Unidade 2",
-    cidade: "Cidade A",
-    bairro: "",
-    endereco: "",
+    slug: "ceilandia",
+    nome: "Ceilândia",
+    cidade: "Ceilândia - DF",
+    bairro: "Ceilândia",
+    endereco: "CNM 1, Bloco G, Ceilândia - DF",
     mapa: "",
-    foto: "",
+    foto: "/fotos/fachada-ceilandia.webp",
     horario: "",
     pendente: true,
   },
   {
     slug: "unidade-3",
     nome: "Unidade 3",
-    cidade: "Cidade B",
+    cidade: "Cidade a confirmar",
     bairro: "",
     endereco: "",
     mapa: "",
-    foto: "",
+    foto: "/fotos/fachada-galeria.webp",
+    horario: "",
+    pendente: true,
+  },
+  {
+    slug: "unidade-4",
+    nome: "Unidade 4",
+    cidade: "Cidade a confirmar",
+    bairro: "",
+    endereco: "",
+    mapa: "",
+    foto: "/fotos/fachada-esquina-frente.webp",
     horario: "",
     pendente: true,
   },

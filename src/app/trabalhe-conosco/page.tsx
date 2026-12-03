@@ -3,7 +3,7 @@ import { CapaInterna, Carreiras } from "@/components/Secoes";
 
 export const metadata: Metadata = {
   title: "Trabalhe conosco",
-  description: "Manifeste interesse em oportunidades na Oral Gold, como colaborador ou dentista parceiro.",
+  description: "Manifeste interesse em oportunidades no Studio Oral Gold, como colaborador ou dentista parceiro.",
 };
 
 export default function TrabalheConosco() {
