@@ -16,7 +16,7 @@ export default function Historia() {
         Uma história construída <em className="gold-text italic">sorriso a sorriso.</em>
       </CapaInterna>
 
-      <section className="on-ivory bg-ivory py-20 text-espresso sm:py-28">
+      <section className="border-y border-gold/10 bg-ink py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8"><Numeros /></div>
       </section>
 

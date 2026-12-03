@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0b0906;
-  --color-coal: #13100b;
-  --color-coal-2: #1b1710;
+  --color-ink: #000000;
+  --color-coal: #080706;
+  --color-coal-2: #12100c;
   --color-gold: #c9a24b;
   --color-gold-soft: #ead59c;
   --color-gold-deep: #8c6b27;

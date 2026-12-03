@@ -15,7 +15,7 @@ export function Destaque() {
   return (
     <section className="grain relative flex min-h-[100svh] items-end overflow-hidden pb-14 pt-32 sm:pb-20 lg:items-center lg:pb-24">
       {/* Fundo: no celular a foto ocupa a tela; no computador ela vai para a moldura ao lado */}
-      <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_78%_30%,#3b2f17_0%,#17130c_45%,#0b0906_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_78%_30%,#241c0d_0%,#070605_45%,#000000_100%)]" />
       {foto && (
         <Paralaxe className="absolute inset-0 lg:hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -130,18 +130,18 @@ export function Diferenciais() {
 
 export function Tratamentos() {
   return (
-    <section id="tratamentos" className="on-ivory relative bg-ivory py-24 text-espresso sm:py-32">
+    <section id="tratamentos" className="relative bg-coal py-24 sm:py-32">
       <div className={caixa}>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
           <Surgir className="lg:sticky lg:top-32 lg:self-start">
             <TituloSecao sobre="Tratamentos" texto="Do cuidado do dia a dia à transformação completa do sorriso. A indicação certa para você começa em uma avaliação.">
               Tudo o que o seu sorriso <em className="gold-text italic">precisa.</em>
             </TituloSecao>
-            <a href={linkWhatsApp(mensagens.agendar)} target="_blank" rel="noopener" className="btn btn-dark mt-10">
+            <a href={linkWhatsApp(mensagens.agendar)} target="_blank" rel="noopener" className="btn btn-gold mt-10">
               <IconeWhatsApp width={18} height={18} /> Agendar avaliação
             </a>
           </Surgir>
-          <ul className="border-t border-gold-deep/30">
+          <ul className="border-t border-gold/30">
             {tratamentos.map((t, i) => (
               <li key={t.nome}>
                 <Surgir atraso={Math.min(i, 5) * 0.05} y={18}>
@@ -149,14 +149,14 @@ export function Tratamentos() {
                     href={linkWhatsApp(mensagens.tratamento(t.nome.toLowerCase()))}
                     target="_blank"
                     rel="noopener"
-                    className="group flex items-center gap-5 border-b border-gold-deep/30 py-6 transition-all duration-500 hover:bg-white/60 hover:px-5 sm:gap-8"
+                    className="group flex items-center gap-5 border-b border-gold/30 py-6 transition-all duration-500 hover:bg-gold/[0.06] hover:px-5 sm:gap-8"
                   >
-                    <span className="w-8 shrink-0 font-display text-xl text-gold-deep/70">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="w-8 shrink-0 font-display text-xl text-gold/70">{String(i + 1).padStart(2, "0")}</span>
                     <span className="flex-1">
                       <span className="display block text-3xl sm:text-4xl">{t.nome}</span>
                       <span className="mt-1.5 block text-sm opacity-65 sm:text-base">{t.texto}</span>
                     </span>
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-deep/40 text-gold-deep transition-all duration-500 group-hover:bg-espresso group-hover:text-gold-soft">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/40 text-gold transition-all duration-500 group-hover:bg-gold group-hover:text-ink">
                       <IconeSeta />
                     </span>
                   </a>
@@ -173,7 +173,7 @@ export function Tratamentos() {
 export function Estrutura() {
   const [a, b, c, d] = site.fotos.estrutura;
   return (
-    <section id="estrutura" className="relative overflow-hidden bg-coal py-24 sm:py-32">
+    <section id="estrutura" className="relative overflow-hidden bg-ink py-24 sm:py-32">
       <span className="aura -left-40 top-20 h-[28rem] w-[28rem] opacity-25" />
       <div className={`${caixa} relative`}>
         <div className="grid items-end gap-10 lg:grid-cols-[1.2fr_1fr]">
@@ -213,7 +213,7 @@ export function Numeros() {
   return (
     <dl className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
       {numerosHistoria.map((n, i) => (
-        <Surgir key={n.rotulo} atraso={i * 0.08} className="border-t border-gold-deep/40 pt-6">
+        <Surgir key={n.rotulo} atraso={i * 0.08} className="border-t border-gold/40 pt-6">
           <dd className="display text-6xl sm:text-7xl">
             {n.valor === null ? <span className="opacity-30">—</span> : <span className="gold-text"><Contador valor={n.valor} /></span>}
           </dd>
@@ -227,7 +227,7 @@ export function Numeros() {
 
 export function Historia() {
   return (
-    <section id="historia" className="on-ivory relative bg-ivory py-24 text-espresso sm:py-32">
+    <section id="historia" className="relative bg-coal py-24 sm:py-32">
       <div className={caixa}>
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <div>
@@ -237,14 +237,14 @@ export function Historia() {
               </TituloSecao>
             </Surgir>
             <Surgir atraso={0.15}>
-              <Link href="/historia/" className="btn btn-dark mt-10">Conhecer nossa história <IconeSeta /></Link>
+              <Link href="/historia/" className="btn btn-ghost mt-10">Conhecer nossa história <IconeSeta /></Link>
             </Surgir>
           </div>
           <Surgir atraso={0.1} className="relative">
             <div className="aspect-[4/5] overflow-hidden rounded-[2rem] sm:aspect-[5/4] lg:aspect-[4/5]">
               <Foto src={site.fotos.historia} alt="Fachada de unidade Studio Oral Gold" rotulo="equipe ou fachada" />
             </div>
-            <span className="absolute -right-5 -top-5 hidden h-28 w-28 rounded-full border border-gold-deep/50 sm:block" />
+            <span className="absolute -right-5 -top-5 hidden h-28 w-28 rounded-full border border-gold/50 sm:block" />
           </Surgir>
         </div>
         <div className="mt-20"><Numeros /></div>
@@ -314,7 +314,7 @@ export function Carreiras() {
     { t: "Sou dentista", d: "Conheça o canal para demonstrar interesse em atuar como profissional parceiro.", m: mensagens.dentista },
   ];
   return (
-    <section id="carreiras" className="on-ivory relative bg-ivory py-24 text-espresso sm:py-32">
+    <section id="carreiras" className="relative bg-ink py-24 sm:py-32">
       <div className={caixa}>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:items-center">
           <Surgir>
@@ -327,7 +327,7 @@ export function Carreiras() {
             {perfis.map((p, i) => (
               <Surgir key={p.t} atraso={0.1 + i * 0.1}>
                 <a href={linkWhatsApp(p.m)} target="_blank" rel="noopener" className="card card-hover flex h-full flex-col p-8">
-                  <span className="font-display text-5xl text-gold-deep/50">0{i + 1}</span>
+                  <span className="font-display text-5xl text-gold/50">0{i + 1}</span>
                   <h3 className="display mt-6 text-3xl">{p.t}</h3>
                   <p className="mt-3 flex-1 leading-relaxed opacity-70">{p.d}</p>
                   <span className="link-gold mt-7 self-start">Tenho interesse <IconeSeta /></span>
@@ -348,7 +348,7 @@ export function Sac() {
     { t: "Outros assuntos", d: "Fale com a nossa equipe", a: "outro assunto", I: IconeCarta },
   ];
   return (
-    <section id="sac" className="on-ivory relative border-t border-gold-deep/15 bg-ivory-2 py-24 text-espresso sm:py-28">
+    <section id="sac" className="relative border-t border-gold/10 bg-coal py-24 sm:py-28">
       <div className={caixa}>
         <Surgir>
           <TituloSecao centro sobre="Queremos ouvir você" texto="Escolha o assunto para iniciar o atendimento com a equipe responsável.">
@@ -359,12 +359,12 @@ export function Sac() {
           {assuntos.map(({ t, d, a, I }, i) => (
             <Surgir key={t} atraso={i * 0.08}>
               <a href={linkWhatsApp(mensagens.sac(a), site.whatsappSac || site.whatsappCentral)} target="_blank" rel="noopener" className="card card-hover flex items-center gap-5 p-7">
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-gold-deep/40 text-gold-deep"><I width={22} height={22} /></span>
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-gold/40 text-gold"><I width={22} height={22} /></span>
                 <span>
                   <span className="display block text-2xl">{t}</span>
                   <span className="mt-1 block text-sm opacity-65">{d}</span>
                 </span>
-                <IconeSeta className="ml-auto shrink-0 text-gold-deep" />
+                <IconeSeta className="ml-auto shrink-0 text-gold" />
               </a>
             </Surgir>
           ))}
