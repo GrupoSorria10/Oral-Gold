@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "cloudflare": "next build && node scripts/cloudflare.mjs && wrangler deploy"
   },
   "dependencies": {
     "@fontsource-variable/cormorant-garamond": "^5.3.0",

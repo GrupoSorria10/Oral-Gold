@@ -1,0 +1,10 @@
+{
+  // Publicação do site na Cloudflare.
+  // 1) npm run build   2) node scripts/cloudflare.mjs   3) npx wrangler deploy
+  // Os arquivos do site vão embutidos no Worker (pasta .cf/, gerada pelo passo 2).
+  "name": "oral-gold",
+  "main": ".cf/worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "rules": [{ "type": "Data", "globs": ["**/*.bin"], "fallthrough": true }]
+}

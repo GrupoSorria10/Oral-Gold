@@ -42,3 +42,7 @@ next-env.d.ts
 
 # prévias geradas
 /previa
+
+# pacote gerado para a Cloudflare
+.cf/
+.wrangler/
