@@ -1,7 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { casos } from "@/content/casos";
+import { useConteudo } from "@/content/conteudo";
 import { arquivo, diferenciais, linkInstagram, linkWhatsApp, mensagens, numerosHistoria, site, tratamentos } from "@/content/site";
-import { cidades, unidades } from "@/content/unidades";
+import { cidades, linkUnidade, visiveis } from "@/content/unidades";
 import { Foto, Pendente, TituloSecao } from "./Base";
 import { Casos } from "./Casos";
 import { IconeBalao, IconeCarta, IconeCoracao, IconeInstagram, IconeSeta, IconeTratamento, IconeWhatsApp, Losango } from "./Icones";
@@ -24,6 +27,7 @@ const poeira: [string, string, string, string][] = [
 ];
 
 export function Destaque() {
+  useConteudo();
   const foto = site.fotos.destaque;
   return (
     <section className="grain relative flex min-h-[100svh] items-end overflow-hidden pb-14 pt-32 sm:pb-20 lg:items-center lg:pb-24">
@@ -76,7 +80,7 @@ export function Destaque() {
           </Surgir>
           <Surgir atraso={0.9}>
             <p className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-ivory/55">
-              {unidades.map((u, i) => (
+              {visiveis().map((u, i) => (
                 <span key={u.slug} className="flex items-center gap-4">
                   {i > 0 && <span aria-hidden className="h-1 w-1 rotate-45 bg-gold" />}
                   {u.nome}
@@ -116,6 +120,7 @@ export function Destaque() {
 }
 
 export function Faixa() {
+  useConteudo();
   const itens = ["Atendimento reservado", "Planejamento individual", "Ambientes de alto padrão", "Cuidado em cada detalhe", "Agendamento pelo WhatsApp"];
   const linha = [...itens, ...itens];
   const nomes = tratamentos.map((t) => t.nome);
@@ -148,6 +153,7 @@ export function Faixa() {
 }
 
 export function Diferenciais() {
+  useConteudo();
   return (
     <section className="relative bg-ink py-16 sm:py-20">
       <div className={caixa}>
@@ -173,6 +179,7 @@ export function Diferenciais() {
 }
 
 export function Tratamentos() {
+  useConteudo();
   return (
     <section id="tratamentos" className="relative bg-coal py-16 sm:py-20">
       <div className={caixa}>
@@ -217,6 +224,7 @@ export function Tratamentos() {
 }
 
 export function Estrutura() {
+  useConteudo();
   return (
     <section id="estrutura" className="relative overflow-hidden bg-ink py-16 sm:py-20">
       <span className="aura -left-40 top-20 h-[28rem] w-[28rem] opacity-25" />
@@ -229,7 +237,7 @@ export function Estrutura() {
           </Surgir>
           <Surgir atraso={0.15}>
             <p className="text-lg leading-relaxed text-ivory/70">
-              Quatro endereços, o mesmo padrão de cuidado. Conheça as nossas unidades e escolha a mais conveniente para a sua rotina.
+              Em cada endereço, o mesmo padrão de cuidado. Conheça as nossas unidades e escolha a mais conveniente para a sua rotina.
             </p>
             <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
               <Link href="/#unidades" className="link-gold">Conheça nossas unidades <IconeSeta /></Link>
@@ -239,10 +247,10 @@ export function Estrutura() {
         </div>
 
         <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-          {unidades.map((u, i) => (
+          {visiveis().map((u, i) => (
             <li key={u.slug} className="deriva">
               <Surgir atraso={i * 0.08} className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-gold/25 bg-coal">
-                <Link href={`/clinicas/${u.slug}/`} className="block h-full w-full" aria-label={`Unidade ${u.nome}, ${u.cidade}`}>
+                <Link href={linkUnidade(u.slug)} className="block h-full w-full" aria-label={`Unidade ${u.nome}, ${u.cidade}`}>
                   <div className="revela h-full w-full">
                     <Foto
                       src={u.foto}
@@ -268,6 +276,7 @@ export function Estrutura() {
 }
 
 export function Numeros() {
+  useConteudo();
   return (
     <dl className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
       {numerosHistoria.map((n, i) => (
@@ -284,6 +293,7 @@ export function Numeros() {
 }
 
 export function Historia() {
+  useConteudo();
   return (
     <section id="historia" className="relative bg-coal py-16 sm:py-20">
       <div className={caixa}>
@@ -311,21 +321,40 @@ export function Historia() {
   );
 }
 
+/** "Goiânia, Brasília e Catalão": cidades das unidades, sem a sigla do estado. */
+function listaCidades() {
+  const nomes = Array.from(new Set(visiveis().map((u) => u.cidade.replace(/\s*-\s*[A-Z]{2}$/, "")).filter(Boolean)));
+  return nomes.length > 1 ? `${nomes.slice(0, -1).join(", ")} e ${nomes[nomes.length - 1]}` : nomes[0] || "";
+}
+
+/** O que ainda falta informar nas unidades (some sozinho quando tudo for preenchido no painel). */
+function faltasUnidades() {
+  const lista = visiveis();
+  const faltas: string[] = [];
+  if (lista.some((u) => !u.horario)) faltas.push("horários das unidades");
+  const semEndereco = lista.filter((u) => !u.endereco).map((u) => u.nome);
+  if (semEndereco.length) faltas.push(`endereço de ${semEndereco.join(", ")}`);
+  return faltas.join(" e ");
+}
+
 export function SecaoUnidades() {
+  useConteudo();
+  const faltas = faltasUnidades();
+  const lugares = listaCidades();
   return (
     <section id="unidades" className="relative overflow-hidden bg-ink py-16 sm:py-20">
       <span className="aura -right-52 top-0 h-[32rem] w-[32rem] opacity-25" />
       <div className={`${caixa} relative`}>
         <Surgir>
-          <TituloSecao num="05" sobre="Onde estamos" texto="Goiânia, Brasília, Ceilândia e Catalão. Busque por cidade, bairro ou nome, trace a rota e agende a sua avaliação.">
+          <TituloSecao num="05" sobre="Onde estamos" texto={`${lugares ? lugares + ". " : ""}Busque por cidade, bairro ou nome, trace a rota e agende a sua avaliação.`}>
             Encontre o seu <em className="gold-text italic">Studio Oral Gold.</em>
           </TituloSecao>
         </Surgir>
         <Surgir atraso={0.12} className="mt-12">
-          {unidades.some((u) => u.pendente) && (
-            <p className="mb-6"><Pendente o="horários das unidades e endereço de Catalão" /></p>
+          {faltas && (
+            <p className="mb-6"><Pendente o={faltas} /></p>
           )}
-          <Unidades unidades={unidades} cidades={cidades()} />
+          <Unidades unidades={visiveis()} cidades={cidades()} />
         </Surgir>
         <p className="mt-10 max-w-2xl text-sm text-mist/80">
           Antes de ir à unidade, confirme horários e eventuais alterações de atendimento com a nossa equipe.
@@ -336,6 +365,7 @@ export function SecaoUnidades() {
 }
 
 export function SecaoCasos() {
+  useConteudo();
   const insta = linkInstagram();
   return (
     <section id="casos" className="relative overflow-hidden bg-coal py-16 sm:py-20">
@@ -356,7 +386,7 @@ export function SecaoCasos() {
         </div>
         <Surgir atraso={0.12} className="mt-10">
           {casos.some((c) => !c.instagramUrl && !c.video) && <p className="mb-6"><Pendente o="vídeos do Instagram, com autorização" /></p>}
-          <Casos casos={casos} />
+          <Casos casos={[...casos]} />
         </Surgir>
         <p className="mt-8 max-w-2xl text-sm text-mist/80">
           Publicações divulgadas com autorização. Resultados variam de pessoa para pessoa e dependem de avaliação profissional.
@@ -368,6 +398,7 @@ export function SecaoCasos() {
 
 /** Trabalhe conosco e SAC lado a lado; nas páginas internas, `so` mostra só um dos dois. */
 export function Contato({ so }: { so?: "carreiras" | "sac" }) {
+  useConteudo();
   const perfis = [
     { t: "Sou colaborador(a)", d: "Recepção, atendimento, administrativo e outras áreas", m: mensagens.colaborador },
     { t: "Sou dentista", d: "Quero atuar como profissional parceiro", m: mensagens.dentista },
@@ -432,6 +463,7 @@ export function Contato({ so }: { so?: "carreiras" | "sac" }) {
 }
 
 export function ChamadaFinal() {
+  useConteudo();
   return (
     <section className="grain relative overflow-hidden bg-ink py-20 sm:py-28">
       <span className="aura left-1/2 top-1/2 h-[40rem] w-[40rem] -translate-x-1/2 -translate-y-1/2 opacity-45" />
@@ -463,6 +495,7 @@ export function ChamadaFinal() {
 
 /** Cabeçalho das páginas internas. */
 export function CapaInterna({ sobre, children, texto }: { sobre: string; children: React.ReactNode; texto?: React.ReactNode }) {
+  useConteudo();
   return (
     <section className="grain relative overflow-hidden bg-ink pb-20 pt-40 sm:pb-28 sm:pt-52">
       <span className="aura -right-40 -top-20 h-[32rem] w-[32rem] opacity-45" />

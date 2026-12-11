@@ -41,9 +41,12 @@ arquivos.forEach((arq, i) => {
   mapa.push(`  ${JSON.stringify(rota)}: [a${i}, ${JSON.stringify(tipos[extname(arq)] || "application/octet-stream")}],`);
 });
 
+cpSync("worker/api.js", join(destino, "api.js"));
+
 writeFileSync(
   join(destino, "worker.js"),
-  `${imports.join("\n")}
+  `import { api } from "./api.js";
+${imports.join("\n")}
 
 const arquivos = {
 ${mapa.join("\n")}
@@ -59,12 +62,14 @@ function responder(rota, status, metodo) {
       "cache-control": fixo ? "public, max-age=31536000, immutable" : "public, max-age=300",
       "x-content-type-options": "nosniff",
       "referrer-policy": "strict-origin-when-cross-origin",
+      ...(rota.startsWith("/admin") ? { "x-robots-tag": "noindex, nofollow", "cache-control": "no-cache" } : {}),
     },
   });
 }
 
 export default {
-  fetch(pedido) {
+  fetch(pedido, env) {
+    if (new URL(pedido.url).pathname.startsWith("/api/")) return api(pedido, env);
     if (pedido.method !== "GET" && pedido.method !== "HEAD") return new Response("Método não permitido", { status: 405 });
     const url = new URL(pedido.url);
     let rota;

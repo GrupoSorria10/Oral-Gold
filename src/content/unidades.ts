@@ -15,6 +15,10 @@ export type Unidade = {
   /** Enquadramento da foto nos quadros verticais (classe object-[x_y]). */
   posicao?: string;
   horario: string;
+  /** WhatsApp próprio da unidade (só números, com 55 + DDD). Vazio = usa a central. */
+  whatsapp?: string;
+  /** true = unidade escondida do site (definido no painel). */
+  oculta?: boolean;
   /** true = ainda há dados desta unidade a confirmar ou preencher. */
   pendente?: boolean;
 };
@@ -82,8 +86,15 @@ export const unidades: Unidade[] = [
   },
 ];
 
+/** Unidades que aparecem no site. */
+export const visiveis = () => unidades.filter((u) => !u.oculta);
+
 export const cidades = () =>
-  Array.from(new Set(unidades.map((u) => u.cidade))).sort((a, b) => a.localeCompare(b, "pt-BR"));
+  Array.from(new Set(visiveis().map((u) => u.cidade).filter(Boolean))).sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+/** Unidades que têm página própria gerada na publicação; as criadas pelo painel usam /unidade/?u=. */
+const comPagina = unidades.map((u) => u.slug);
+export const linkUnidade = (slug: string) => (comPagina.includes(slug) ? `/clinicas/${slug}/` : `/unidade/?u=${slug}`);
 
 const busca = (u: Unidade) => (u.endereco ? `Studio Oral Gold, ${u.endereco}` : `Studio Oral Gold ${u.nome} ${u.cidade}`);
 

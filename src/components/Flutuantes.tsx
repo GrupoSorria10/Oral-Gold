@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useConteudo } from "@/content/conteudo";
 import { linkWhatsApp, mensagens, site } from "@/content/site";
 import { IconeWhatsApp } from "./Icones";
 
@@ -21,6 +22,7 @@ function carregarGtm(id: string) {
 
 /** Botão fixo de WhatsApp e aviso de cookies. */
 export function Flutuantes() {
+  useConteudo();
   const [aviso, setAviso] = useState(false);
 
   useEffect(() => {

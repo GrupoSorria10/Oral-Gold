@@ -18,7 +18,7 @@ export const site = {
   whatsappSacExibicao: "",
 
   /** Usuário do Instagram, sem @. */
-  instagram: "",
+  instagram: "studiooralgold",
 
   /** ID do Google Tag Manager (ex.: "GTM-XXXXXXX"). Só carrega após o aceite de cookies. */
   gtmId: "",

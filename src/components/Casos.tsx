@@ -49,6 +49,7 @@ export function Casos({ casos }: { casos: Caso[] }) {
               <span className="absolute inset-x-5 bottom-14">
                 <span className="block text-[0.66rem] font-bold uppercase tracking-[0.24em] text-gold">{c.tipo === "video" ? "Vídeo" : "Publicação"}</span>
                 <span className="display mt-1 block text-2xl sm:text-3xl">{c.titulo}</span>
+                {c.credito && <span className="mt-1 block text-[0.68rem] leading-snug text-ivory/60">{c.credito}</span>}
               </span>
             </button>
           </li>

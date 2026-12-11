@@ -1,3 +1,6 @@
+"use client";
+
+import { useConteudo } from "@/content/conteudo";
 import { arquivo, site } from "@/content/site";
 
 /** Marca visível de conteúdo que ainda precisa ser enviado. */
@@ -6,6 +9,7 @@ export function Pendente({ o = "" }: { o?: string }) {
 }
 
 export function Logo({ className = "" }: { className?: string }) {
+  useConteudo();
   if (site.fotos.logo) {
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={arquivo(site.fotos.logo)} alt={site.nome} className={`h-10 w-auto ${className}`} />;

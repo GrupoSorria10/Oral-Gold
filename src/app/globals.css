@@ -728,3 +728,14 @@ footer:hover .marca-gigante {
   background: rgba(201, 162, 75, 0.12);
   color: var(--color-gold-soft);
 }
+
+/* Painel de ADM: o topo, o rodapé e a abertura do site não aparecem nele. */
+.casca {
+  display: contents;
+}
+body:has([data-admin]) .casca,
+body:has([data-admin]) .casca-bloco,
+body:has([data-admin]) .progresso,
+body:has([data-admin]) .lanterna {
+  display: none !important;
+}

@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useConteudo } from "@/content/conteudo";
 import { linkWhatsApp, mensagens, menu } from "@/content/site";
 import { Logo } from "./Base";
 import { IconeFechar, IconeSeta } from "./Icones";
 
 export function Topo() {
+  useConteudo();
   const [rolou, setRolou] = useState(false);
   const [aberto, setAberto] = useState(false);
   const [oculto, setOculto] = useState(false);

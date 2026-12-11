@@ -1,9 +1,13 @@
+"use client";
+
 import Link from "next/link";
+import { useConteudo } from "@/content/conteudo";
 import { linkInstagram, linkWhatsApp, mensagens, menu, site } from "@/content/site";
 import { Logo, Pendente } from "./Base";
 import { IconeInstagram, IconeWhatsApp } from "./Icones";
 
 export function Rodape() {
+  useConteudo();
   const insta = linkInstagram();
   return (
     <footer className="relative border-t border-gold/15 bg-ink">

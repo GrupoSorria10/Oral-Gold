@@ -6,5 +6,8 @@
   "main": ".cf/worker.js",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
+  // Painel de ADM: banco (conteúdo, acessos, cliques) e armazenamento das fotos enviadas.
+  "d1_databases": [{ "binding": "DB", "database_name": "oral-gold", "database_id": "6e5d98df-bdeb-4f11-8bbd-29fb7a612fa4" }],
+  "kv_namespaces": [{ "binding": "MIDIA", "id": "fd00423f592f403bb7311ffca79fdedc" }],
   "rules": [{ "type": "Data", "globs": ["**/*.bin"], "fallthrough": true }]
 }

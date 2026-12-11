@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { linkWhatsApp, mensagens } from "@/content/site";
-import { rota, type Unidade } from "@/content/unidades";
+import { linkWhatsApp, mensagens, site } from "@/content/site";
+import { linkUnidade, rota, type Unidade } from "@/content/unidades";
 import { Foto, Pendente } from "./Base";
 import { IconeBusca, IconePin, IconeSeta } from "./Icones";
 
@@ -57,8 +57,8 @@ export function Unidades({ unidades, cidades }: { unidades: Unidade[]; cidades: 
 
       <ul className="mt-6 grid gap-6 md:grid-cols-2">
         {lista.map((u) => (
-          <li key={u.slug} className="card card-hover inclina group flex flex-col overflow-hidden">
-            <Link href={`/clinicas/${u.slug}/`} className="relative block aspect-[16/10] overflow-hidden" aria-label={`Ver a unidade ${u.nome}`}>
+          <li key={u.slug} data-unidade={u.slug} className="card card-hover inclina group flex flex-col overflow-hidden">
+            <Link href={linkUnidade(u.slug)} className="relative block aspect-[16/10] overflow-hidden" aria-label={`Ver a unidade ${u.nome}`}>
               <div className="h-full w-full transition-transform duration-[1200ms] ease-out group-hover:scale-105">
                 <Foto src={u.foto} alt={`Fachada da unidade ${u.nome}`} rotulo={`fachada ${u.nome}`} />
               </div>
@@ -68,7 +68,7 @@ export function Unidades({ unidades, cidades }: { unidades: Unidade[]; cidades: 
             </Link>
             <div className="flex flex-1 flex-col p-6">
               <h3 className="display text-3xl">
-                <Link href={`/clinicas/${u.slug}/`} className="transition-colors hover:text-gold-soft">{u.nome}</Link>
+                <Link href={linkUnidade(u.slug)} className="transition-colors hover:text-gold-soft">{u.nome}</Link>
               </h3>
               <p className="mt-3 flex flex-1 gap-2 text-sm leading-relaxed text-mist">
                 <IconePin width={16} height={16} className="mt-0.5 shrink-0 text-gold" />
@@ -78,7 +78,7 @@ export function Unidades({ unidades, cidades }: { unidades: Unidade[]; cidades: 
                 </span>
               </p>
               <div className="mt-6 flex items-center justify-between gap-4 border-t border-gold/12 pt-5">
-                <a href={linkWhatsApp(mensagens.agendarUnidade(u.nome))} target="_blank" rel="noopener" className="link-gold">
+                <a href={linkWhatsApp(mensagens.agendarUnidade(u.nome), u.whatsapp || site.whatsappCentral)} target="_blank" rel="noopener" className="link-gold">
                   Agendar <IconeSeta />
                 </a>
                 <a href={rota(u)} target="_blank" rel="noopener" className="link-gold !text-ivory/70">Ver rota <IconeSeta /></a>
