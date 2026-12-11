@@ -69,3 +69,30 @@ export const Losango = (p: P) => (
     <path d="M5 0 10 5 5 10 0 5Z" />
   </svg>
 );
+
+/** Ícones de linha fina dos tratamentos, na mesma ordem da lista em content/site.ts. */
+const dente =
+  "M8 3.5c-2.2 0-3.8 1.7-3.8 4.2 0 1.9.8 3.1 1.2 4.9.4 1.9.5 4.7 1.2 6.6.4 1.1 1.5 1 1.8-.2.5-1.7.6-4.3 1.6-4.3s1.1 2.6 1.6 4.3c.3 1.2 1.4 1.3 1.8.2.7-1.9.8-4.7 1.2-6.6.4-1.8 1.2-3 1.2-4.9 0-2.5-1.6-4.2-3.8-4.2-1.4 0-2 .8-3 .8s-1.6-.8-3-.8Z";
+const extras: React.ReactNode[] = [
+  <path key="0" d="M7 9c0-3 2-5 5-5s5 2 5 5c0 1.5-1 2.5-2 2.5H9C8 11.5 7 10.5 7 9ZM12 11.5V21M9.5 14h5M9.5 16.5h5M10.5 19h3" />,
+  <path key="1" d="M19 2v3.5M17.25 3.75h3.5" />,
+  <path key="2" d="M12 3l1.6 4.9 4.9 1.6-4.9 1.6L12 16l-1.6-4.9-4.9-1.6 4.9-1.6ZM18 16v4M16 18h4" />,
+  <path key="3" d="M2.5 9.5h19M10 8h4v3h-4Z" />,
+  <path key="4" d="M4 6c0 6 3.5 11 8 11s8-5 8-11M7.5 9v2.5M12 10.5V13M16.5 9v2.5" />,
+  <circle key="5" cx="12" cy="8.5" r="1.8" fill="currentColor" />,
+  <path key="6" d="M9.8 8.5v6M14.2 8.5v6" />,
+  <path key="7" d="M2.5 13c2-2 4-2 6 0s4.5 2 7 0 4-2 6 0" />,
+  <path key="8" d="M17 3v6M14 6h6M4 20l10-10 3 3L8 22H4Z" />,
+  <path key="9" d="M8.5 9.5h.01M15.5 9.5h.01M8 14c1.1 1.6 2.4 2.4 4 2.4s2.9-.8 4-2.4" />,
+];
+const semDente = new Set([0, 2, 4, 8]);
+const comRosto = 9;
+
+export function IconeTratamento({ i, ...p }: P & { i: number }) {
+  return (
+    <svg {...base} width={30} height={30} strokeWidth={1.15} {...p}>
+      {i === comRosto ? <circle cx="12" cy="12" r="9" /> : !semDente.has(i) && <path d={dente} />}
+      {extras[i % extras.length]}
+    </svg>
+  );
+}

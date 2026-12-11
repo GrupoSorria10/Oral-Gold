@@ -56,6 +56,9 @@ export function Rodape() {
         </div>
       </div>
 
+      <p aria-hidden className="marca-gigante contorno select-none px-4 text-center font-sans font-extrabold uppercase">
+        <span className="font-light">Oral</span>Gold
+      </p>
       <div className="hairline" />
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-7 text-sm text-mist/80 sm:px-8 md:flex-row md:items-center md:justify-between">
         <p>© {new Date().getFullYear()} {site.nome}. Todos os direitos reservados.</p>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { linkWhatsApp, mensagens } from "@/content/site";
-import type { Unidade } from "@/content/unidades";
+import { rota, type Unidade } from "@/content/unidades";
 import { Foto, Pendente } from "./Base";
 import { IconeBusca, IconePin, IconeSeta } from "./Icones";
 
@@ -57,7 +57,7 @@ export function Unidades({ unidades, cidades }: { unidades: Unidade[]; cidades: 
 
       <ul className="mt-6 grid gap-6 md:grid-cols-2">
         {lista.map((u) => (
-          <li key={u.slug} className="card card-hover group flex flex-col overflow-hidden">
+          <li key={u.slug} className="card card-hover inclina group flex flex-col overflow-hidden">
             <Link href={`/clinicas/${u.slug}/`} className="relative block aspect-[16/10] overflow-hidden" aria-label={`Ver a unidade ${u.nome}`}>
               <div className="h-full w-full transition-transform duration-[1200ms] ease-out group-hover:scale-105">
                 <Foto src={u.foto} alt={`Fachada da unidade ${u.nome}`} rotulo={`fachada ${u.nome}`} />
@@ -72,17 +72,16 @@ export function Unidades({ unidades, cidades }: { unidades: Unidade[]; cidades: 
               </h3>
               <p className="mt-3 flex flex-1 gap-2 text-sm leading-relaxed text-mist">
                 <IconePin width={16} height={16} className="mt-0.5 shrink-0 text-gold" />
-                <span>{u.endereco || <Pendente o="endereço" />}</span>
+                <span>
+                  {u.endereco || <Pendente o="endereço" />}
+                  {u.enderecoConfirmar && <span className="mt-2 block"><Pendente o="confirmar endereço" /></span>}
+                </span>
               </p>
               <div className="mt-6 flex items-center justify-between gap-4 border-t border-gold/12 pt-5">
                 <a href={linkWhatsApp(mensagens.agendarUnidade(u.nome))} target="_blank" rel="noopener" className="link-gold">
                   Agendar <IconeSeta />
                 </a>
-                {u.mapa ? (
-                  <a href={u.mapa} target="_blank" rel="noopener" className="link-gold !text-ivory/70">Ver rota <IconeSeta /></a>
-                ) : (
-                  <Pendente o="link do mapa" />
-                )}
+                <a href={rota(u)} target="_blank" rel="noopener" className="link-gold !text-ivory/70">Ver rota <IconeSeta /></a>
               </div>
             </div>
           </li>

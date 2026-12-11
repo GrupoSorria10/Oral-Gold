@@ -30,9 +30,9 @@ export function Logo({ className = "" }: { className?: string }) {
 export function Monograma({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 96 56" className={className} aria-hidden fill="none">
-      <text x="27" y="45" textAnchor="middle" fontSize="50" fontWeight="200" fill="currentColor" fontFamily="var(--font-sans)">S</text>
-      <text x="69" y="45" textAnchor="middle" fontSize="50" fontWeight="200" fill="currentColor" fontFamily="var(--font-sans)">G</text>
-      <ellipse cx="46" cy="27.5" rx="19" ry="22" stroke="var(--color-gold)" strokeWidth="3.2" />
+      <text x="27" y="45" textAnchor="middle" fontSize="50" fontWeight="200" className="mono-l" fill="currentColor" fontFamily="var(--font-sans)">S</text>
+      <text x="69" y="45" textAnchor="middle" fontSize="50" fontWeight="200" className="mono-l" fill="currentColor" fontFamily="var(--font-sans)">G</text>
+      <ellipse className="mono-o" cx="46" cy="27.5" rx="19" ry="22" pathLength={1} stroke="var(--color-gold)" strokeWidth="3.2" />
     </svg>
   );
 }
@@ -80,7 +80,10 @@ export function TituloSecao({
   children,
   texto,
   centro = false,
+  num,
 }: {
+  /** Numeração editorial da seção (ex.: "01"). */
+  num?: string;
   sobre: string;
   children: React.ReactNode;
   texto?: React.ReactNode;
@@ -88,8 +91,11 @@ export function TituloSecao({
 }) {
   return (
     <div className={centro ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
-      <p className={`eyebrow ${centro ? "justify-center" : ""}`}>{sobre}</p>
-      <h2 className="display mt-5 text-[2.6rem] sm:text-6xl">{children}</h2>
+      <p className={`eyebrow ${centro ? "justify-center" : ""}`}>
+        {num && <span className="font-display text-base tracking-normal text-gold-soft">{num}</span>}
+        {sobre}
+      </p>
+      <h2 className="display titulo-cortina mt-5 text-[2.6rem] sm:text-6xl">{children}</h2>
       {texto && <p className="mt-6 text-lg leading-relaxed opacity-70">{texto}</p>}
     </div>
   );

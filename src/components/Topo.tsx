@@ -9,9 +9,18 @@ import { IconeFechar, IconeSeta } from "./Icones";
 export function Topo() {
   const [rolou, setRolou] = useState(false);
   const [aberto, setAberto] = useState(false);
+  const [oculto, setOculto] = useState(false);
 
   useEffect(() => {
-    const aoRolar = () => setRolou(window.scrollY > 24);
+    let antes = window.scrollY;
+    const aoRolar = () => {
+      const y = window.scrollY;
+      setRolou(y > 24);
+      if (Math.abs(y - antes) > 6) {
+        setOculto(y > antes && y > 500);
+        antes = y;
+      }
+    };
     aoRolar();
     window.addEventListener("scroll", aoRolar, { passive: true });
     return () => window.removeEventListener("scroll", aoRolar);
@@ -30,7 +39,7 @@ export function Topo() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${oculto && !aberto ? "-translate-y-full" : ""} ${
           rolou
             ? "border-b border-gold/15 bg-ink/90 backdrop-blur-xl"
             : "border-b border-transparent bg-gradient-to-b from-ink/70 to-transparent"

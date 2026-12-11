@@ -6,7 +6,7 @@ export const site = {
   nome: "Studio Oral Gold",
   assinatura: "Odontologia de alto padrão",
   descricao:
-    "Studio Oral Gold: odontologia de alto padrão, com atendimento reservado, planejamento individual e ambientes pensados para o seu conforto. Agende sua avaliação pelo WhatsApp.",
+    "Studio Oral Gold: odontologia de alto padrão em Goiânia, Brasília, Ceilândia e Catalão. Atendimento reservado, planejamento individual e ambientes pensados para o seu conforto. Agende sua avaliação.",
 
   /** Endereço final do site, com https:// (ex.: "https://oralgold.com.br"). */
   dominio: "",
@@ -77,34 +77,34 @@ export const menu = [
 export const diferenciais = [
   {
     titulo: "Atendimento reservado",
-    texto: "Hora marcada, sem pressa, com atenção inteira para você.",
+    texto: "Hora marcada e atenção integral, no seu tempo.",
   },
   {
     titulo: "Planejamento individual",
-    texto: "Cada sorriso começa por uma avaliação e um plano feito para a sua história.",
+    texto: "Cada plano nasce de uma avaliação cuidadosa e da sua história.",
   },
   {
     titulo: "Ambientes de alto padrão",
-    texto: "Espaços pensados para o seu conforto, do primeiro café à última consulta.",
+    texto: "Espaços desenhados para o seu conforto, da recepção ao consultório.",
   },
   {
     titulo: "Cuidado em cada detalhe",
-    texto: "Da recepção ao acompanhamento, uma experiência à altura do resultado.",
+    texto: "Uma experiência conduzida com delicadeza, do início ao fim.",
   },
 ];
 
 /** Tratamentos anunciados nas fachadas das unidades. Descrições: rascunho para aprovação. */
 export const tratamentos = [
-  { nome: "Implantes", texto: "Reposição de dentes com planejamento individual." },
-  { nome: "Facetas", texto: "Forma e cor do sorriso desenhadas para o seu rosto." },
-  { nome: "Estética", texto: "Procedimentos para harmonizar e valorizar o sorriso." },
-  { nome: "Aparelho ortodôntico", texto: "Alinhamento dos dentes e correção da mordida." },
-  { nome: "Próteses", texto: "Reabilitação para voltar a mastigar e sorrir com conforto." },
-  { nome: "Restaurações", texto: "Recuperação de dentes com aparência natural." },
-  { nome: "Tratamento de canal", texto: "Cuidado para preservar o dente e aliviar a dor." },
-  { nome: "Tratamento periodontal", texto: "Saúde da gengiva e dos tecidos que sustentam os dentes." },
-  { nome: "Cirurgia", texto: "Procedimentos cirúrgicos odontológicos com acompanhamento." },
-  { nome: "Atendimento infantil", texto: "Cuidado acolhedor para os primeiros sorrisos." },
+  { nome: "Implantes", texto: "Planejamento individual para repor dentes com naturalidade." },
+  { nome: "Facetas", texto: "Forma, cor e proporção em harmonia com o seu rosto." },
+  { nome: "Estética", texto: "Procedimentos que valorizam a beleza natural do sorriso." },
+  { nome: "Aparelho ortodôntico", texto: "Alinhamento e equilíbrio da mordida, com acompanhamento próximo." },
+  { nome: "Próteses", texto: "Reabilitação para sorrir e mastigar com conforto." },
+  { nome: "Restaurações", texto: "Dentes recuperados com aparência natural e discreta." },
+  { nome: "Tratamento de canal", texto: "Cuidado delicado para preservar o dente." },
+  { nome: "Tratamento periodontal", texto: "Saúde da gengiva, a base de todo sorriso." },
+  { nome: "Cirurgia", texto: "Procedimentos conduzidos com planejamento e atenção." },
+  { nome: "Atendimento infantil", texto: "Acolhimento e paciência para os primeiros sorrisos." },
 ];
 
 /** Números da história. valor: null = a preencher. */

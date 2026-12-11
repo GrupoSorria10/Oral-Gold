@@ -4,7 +4,7 @@ import { arquivo, diferenciais, linkInstagram, linkWhatsApp, mensagens, numerosH
 import { cidades, unidades } from "@/content/unidades";
 import { Foto, Pendente, TituloSecao } from "./Base";
 import { Casos } from "./Casos";
-import { IconeBalao, IconeCarta, IconeCoracao, IconeInstagram, IconeSeta, IconeWhatsApp, Losango } from "./Icones";
+import { IconeBalao, IconeCarta, IconeCoracao, IconeInstagram, IconeSeta, IconeTratamento, IconeWhatsApp, Losango } from "./Icones";
 import { Contador, Paralaxe, Surgir, TituloRevela } from "./Movimento";
 import { Unidades } from "./Unidades";
 
@@ -61,7 +61,7 @@ export function Destaque() {
           />
           <Surgir atraso={0.6}>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-ivory/80">
-              Odontologia de alto padrão, com atendimento reservado e um plano feito para você. Encontre a unidade mais próxima e fale com a nossa central.
+              Um studio de odontologia em que cada detalhe é pensado para você: atendimento reservado, planejamento individual e ambientes à altura do seu sorriso.
             </p>
           </Surgir>
           <Surgir atraso={0.75}>
@@ -73,6 +73,16 @@ export function Destaque() {
                 Encontrar minha unidade <IconeSeta />
               </Link>
             </div>
+          </Surgir>
+          <Surgir atraso={0.9}>
+            <p className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-ivory/55">
+              {unidades.map((u, i) => (
+                <span key={u.slug} className="flex items-center gap-4">
+                  {i > 0 && <span aria-hidden className="h-1 w-1 rotate-45 bg-gold" />}
+                  {u.nome}
+                </span>
+              ))}
+            </p>
           </Surgir>
         </div>
 
@@ -97,6 +107,10 @@ export function Destaque() {
           </Surgir>
         )}
       </div>
+      <a href="#tratamentos" className="rolar absolute bottom-6 left-1/2 hidden -translate-x-1/2 lg:flex" aria-label="Rolar para os tratamentos">
+        <span>Role</span>
+        <i aria-hidden />
+      </a>
     </section>
   );
 }
@@ -104,6 +118,7 @@ export function Destaque() {
 export function Faixa() {
   const itens = ["Atendimento reservado", "Planejamento individual", "Ambientes de alto padrão", "Cuidado em cada detalhe", "Agendamento pelo WhatsApp"];
   const linha = [...itens, ...itens];
+  const nomes = tratamentos.map((t) => t.nome);
   return (
     <div className="relative overflow-hidden border-y border-gold/15 bg-coal py-5" aria-hidden>
       <div className="marquee">
@@ -112,6 +127,17 @@ export function Faixa() {
             {linha.map((t, i) => (
               <span key={i} className="flex items-center gap-8 pr-8 font-display text-2xl italic text-ivory/70">
                 {t} <Losango className="text-gold" />
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="marquee marquee-volta mt-3">
+        {[0, 1].map((k) => (
+          <div key={k} className="flex shrink-0 items-center">
+            {nomes.map((t, i) => (
+              <span key={i} className="contorno pr-10 font-sans text-3xl font-extrabold uppercase tracking-[0.04em] sm:text-4xl">
+                {t}
               </span>
             ))}
           </div>
@@ -126,8 +152,8 @@ export function Diferenciais() {
     <section className="relative bg-ink py-16 sm:py-20">
       <div className={caixa}>
         <Surgir>
-          <TituloSecao sobre="A experiência Studio Oral Gold" texto="Informações claras, localização fácil e contato direto com a nossa equipe, do primeiro contato ao acompanhamento.">
-            Cuidar do sorriso <em className="gold-text italic">começa pela forma de receber.</em>
+          <TituloSecao num="04" sobre="A experiência Studio Oral Gold" texto="Do primeiro contato ao acompanhamento, você é recebido com tempo, atenção e clareza.">
+            Uma experiência pensada <em className="gold-text italic">nos mínimos detalhes.</em>
           </TituloSecao>
         </Surgir>
         <ul className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-gold/15 bg-gold/15 grid-cols-2 lg:grid-cols-4">
@@ -152,8 +178,8 @@ export function Tratamentos() {
       <div className={caixa}>
         <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <Surgir>
-            <TituloSecao sobre="Tratamentos">
-              Tudo o que o seu sorriso <em className="gold-text italic">precisa.</em>
+            <TituloSecao num="01" sobre="Tratamentos">
+              Excelência em cada <em className="gold-text italic">especialidade.</em>
             </TituloSecao>
           </Surgir>
           <Surgir atraso={0.1}>
@@ -170,14 +196,16 @@ export function Tratamentos() {
                   href={linkWhatsApp(mensagens.tratamento(t.nome.toLowerCase()))}
                   target="_blank"
                   rel="noopener"
-                  title={t.texto}
-                  className="card card-hover brilho-passa group flex h-full min-h-32 flex-col justify-between gap-5 p-5"
+                  className="card card-hover inclina brilho-passa group flex h-full min-h-44 flex-col gap-4 p-5"
                 >
-                  <span className="flex items-center justify-between">
-                    <span className="font-display text-lg text-gold/70">{String(i + 1).padStart(2, "0")}</span>
-                    <IconeSeta className="-translate-x-2 text-gold opacity-0 transition duration-500 group-hover:translate-x-0 group-hover:opacity-100" />
+                  <span className="flex items-start justify-between">
+                    <IconeTratamento i={i} className="text-gold transition-transform duration-700 group-hover:-translate-y-1 group-hover:scale-110" />
+                    <span className="font-display text-base text-gold/50">{String(i + 1).padStart(2, "0")}</span>
                   </span>
-                  <span className="display block text-2xl leading-tight">{t.nome}</span>
+                  <span className="mt-auto">
+                    <span className="display block text-2xl leading-tight">{t.nome}</span>
+                    <span className="mt-2 block text-[0.82rem] leading-snug text-mist transition-colors duration-500 group-hover:text-ivory/85">{t.texto}</span>
+                  </span>
                 </a>
               </Surgir>
             </li>
@@ -195,13 +223,13 @@ export function Estrutura() {
       <div className={`${caixa} relative`}>
         <div className="grid items-end gap-10 lg:grid-cols-[1.2fr_1fr]">
           <Surgir>
-            <TituloSecao sobre="Nossa estrutura">
-              Um ambiente à altura <em className="gold-text italic">do seu sorriso.</em>
+            <TituloSecao num="03" sobre="Nossa estrutura">
+              Ambientes à altura <em className="gold-text italic">do seu sorriso.</em>
             </TituloSecao>
           </Surgir>
           <Surgir atraso={0.15}>
             <p className="text-lg leading-relaxed text-ivory/70">
-              Cada detalhe dos nossos espaços foi pensado para que você se sinta bem recebido. Conheça as nossas unidades e encontre a mais conveniente para a sua rotina.
+              Quatro endereços, o mesmo padrão de cuidado. Conheça as nossas unidades e escolha a mais conveniente para a sua rotina.
             </p>
             <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
               <Link href="/#unidades" className="link-gold">Conheça nossas unidades <IconeSeta /></Link>
@@ -289,13 +317,13 @@ export function SecaoUnidades() {
       <span className="aura -right-52 top-0 h-[32rem] w-[32rem] opacity-25" />
       <div className={`${caixa} relative`}>
         <Surgir>
-          <TituloSecao sobre="Onde estamos" texto="Busque por cidade, bairro ou nome da unidade. Depois, abra a rota ou agende sua avaliação.">
-            Encontre a unidade <em className="gold-text italic">mais perto de você.</em>
+          <TituloSecao num="05" sobre="Onde estamos" texto="Goiânia, Brasília, Ceilândia e Catalão. Busque por cidade, bairro ou nome, trace a rota e agende a sua avaliação.">
+            Encontre o seu <em className="gold-text italic">Studio Oral Gold.</em>
           </TituloSecao>
         </Surgir>
         <Surgir atraso={0.12} className="mt-12">
           {unidades.some((u) => u.pendente) && (
-            <p className="mb-6"><Pendente o="nome, cidade, endereço, mapa e horário de cada unidade" /></p>
+            <p className="mb-6"><Pendente o="horários das unidades e endereço de Catalão" /></p>
           )}
           <Unidades unidades={unidades} cidades={cidades()} />
         </Surgir>
@@ -314,7 +342,7 @@ export function SecaoCasos() {
       <div className={`${caixa} relative`}>
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <Surgir>
-            <TituloSecao sobre="Direto do nosso Instagram">
+            <TituloSecao num="02" sobre="Direto do nosso Instagram">
               Sorrisos que <em className="gold-text italic">contam histórias.</em>
             </TituloSecao>
           </Surgir>
@@ -413,10 +441,10 @@ export function ChamadaFinal() {
         <Surgir>
           <p className="eyebrow justify-center">Agende sua avaliação</p>
           <h2 className="display mx-auto mt-6 max-w-4xl text-5xl sm:text-7xl">
-            Vamos cuidar do <em className="gold-text italic">seu sorriso?</em>
+            O seu sorriso merece <em className="gold-text italic">o padrão ouro.</em>
           </h2>
           <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-ivory/70">
-            Nossa central está pronta para ajudar você a iniciar o agendamento.
+            Fale com a nossa central e agende a sua avaliação na unidade mais próxima de você.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a href={linkWhatsApp(mensagens.agendar)} target="_blank" rel="noopener" className="btn btn-gold">
