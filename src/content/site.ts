@@ -32,13 +32,7 @@ export const site = {
   fotos: {
     logo: "",
     destaque: "/fotos/fachada-espelhada.webp",
-    estrutura: [
-      "/fotos/fachada-galeria.webp",
-      "/fotos/fachada-ceilandia.webp",
-      "/fotos/fachada-esquina-frente.webp",
-      "/fotos/fachada-esquina.webp",
-    ],
-    historia: "/fotos/fachada-esquina.webp",
+    historia: "/fotos/totem-setor-bueno.webp",
   },
 };
 

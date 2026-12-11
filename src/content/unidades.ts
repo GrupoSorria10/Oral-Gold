@@ -8,25 +8,32 @@ export type Unidade = {
   mapa: string;
   /** Caminho da foto em /public (ex.: "/fotos/fachada-x.webp"). */
   foto: string;
+  /** Segunda foto, mostrada na página da unidade. */
+  fotoExtra?: string;
+  /** Enquadramento da foto nos quadros verticais (classe object-[x_y]). */
+  posicao?: string;
   horario: string;
   /** true = ainda há dados desta unidade a confirmar ou preencher. */
   pendente?: boolean;
 };
 
 /**
- * Unidades montadas a partir das fotos de fachada recebidas.
- * Nomes, cidades, endereços, mapas e horários ainda precisam ser informados.
+ * Nomes e cidades confirmados pelo Diego (dez/2026).
+ * Endereços, mapas e horários ainda precisam ser informados.
  * O endereço de Ceilândia foi lido da placa na foto ("CNM 1 Bloco G") e deve ser confirmado.
+ * A foto do Plano Piloto foi deduzida por eliminação e deve ser confirmada.
  */
 export const unidades: Unidade[] = [
   {
-    slug: "unidade-1",
-    nome: "Unidade 1",
-    cidade: "Cidade a confirmar",
-    bairro: "",
+    slug: "setor-bueno",
+    nome: "Setor Bueno",
+    cidade: "Goiânia - GO",
+    bairro: "Setor Bueno",
     endereco: "",
     mapa: "",
     foto: "/fotos/fachada-espelhada.webp",
+    fotoExtra: "/fotos/totem-setor-bueno.webp",
+    posicao: "object-[50%_45%]",
     horario: "",
     pendente: true,
   },
@@ -38,28 +45,31 @@ export const unidades: Unidade[] = [
     endereco: "CNM 1, Bloco G, Ceilândia - DF",
     mapa: "",
     foto: "/fotos/fachada-ceilandia.webp",
+    posicao: "object-[42%_50%]",
     horario: "",
     pendente: true,
   },
   {
-    slug: "unidade-3",
-    nome: "Unidade 3",
-    cidade: "Cidade a confirmar",
-    bairro: "",
+    slug: "plano-piloto",
+    nome: "Plano Piloto",
+    cidade: "Brasília - DF",
+    bairro: "Plano Piloto",
     endereco: "",
     mapa: "",
     foto: "/fotos/fachada-galeria.webp",
+    posicao: "object-[50%_28%]",
     horario: "",
     pendente: true,
   },
   {
-    slug: "unidade-4",
-    nome: "Unidade 4",
-    cidade: "Cidade a confirmar",
+    slug: "catalao",
+    nome: "Catalão",
+    cidade: "Catalão - GO",
     bairro: "",
     endereco: "",
     mapa: "",
     foto: "/fotos/fachada-esquina-frente.webp",
+    posicao: "object-[72%_60%]",
     horario: "",
     pendente: true,
   },

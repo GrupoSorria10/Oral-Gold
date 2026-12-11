@@ -72,10 +72,15 @@ export default async function PaginaUnidade({ params }: Props) {
               )}
             </div>
           </Surgir>
-          <Surgir atraso={0.15}>
+          <Surgir atraso={0.15} className={`relative ${u.fotoExtra ? "pb-16 sm:pb-20" : ""}`}>
             <div className="aspect-[4/3] overflow-hidden rounded-[2rem] border border-gold/20">
               <Foto src={u.foto} alt={`Fachada da unidade ${u.nome}`} rotulo={`fachada ${u.nome}`} prioridade />
             </div>
+            {u.fotoExtra && (
+              <div className="absolute bottom-0 right-5 aspect-[3/4] w-36 overflow-hidden rounded-2xl border border-gold/40 shadow-[0_30px_60px_-20px_rgba(0,0,0,.9)] sm:right-8 sm:w-48">
+                <Foto src={u.fotoExtra} alt={`Detalhe da unidade ${u.nome}`} rotulo={`detalhe ${u.nome}`} />
+              </div>
+            )}
           </Surgir>
         </div>
       </section>

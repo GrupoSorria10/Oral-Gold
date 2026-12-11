@@ -10,12 +10,11 @@ export function Logo({ className = "" }: { className?: string }) {
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={arquivo(site.fotos.logo)} alt={site.nome} className={`h-10 w-auto ${className}`} />;
   }
-  // Letreiro provisório, inspirado na fachada; trocar pelo arquivo oficial do logo.
+  // Marca reproduzida a partir das artes do totem (S e G claros, O em anel dourado sobreposto).
+  // Trocar pelo arquivo oficial do logo quando ele chegar (site.fotos.logo).
   return (
     <span className={`inline-flex items-center gap-3 font-sans leading-none ${className}`} aria-label={site.nome}>
-      <span aria-hidden className="relative text-[1.9rem] font-extralight tracking-[-0.12em]">
-        S<span className="relative z-10 font-normal text-gold">O</span>G
-      </span>
+      <Monograma className="h-9 w-auto" />
       <span aria-hidden className="flex flex-col border-l border-gold/30 pl-3">
         <span className="text-[0.5rem] font-bold tracking-[0.42em] opacity-80">STUDIO</span>
         <span className="mt-1 text-[1.12rem] tracking-[0.06em]">
@@ -24,6 +23,17 @@ export function Logo({ className = "" }: { className?: string }) {
         </span>
       </span>
     </span>
+  );
+}
+
+/** Monograma SOG: S e G na cor do texto, com o O em anel dourado por cima. */
+export function Monograma({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 96 56" className={className} aria-hidden fill="none">
+      <text x="27" y="45" textAnchor="middle" fontSize="50" fontWeight="200" fill="currentColor" fontFamily="var(--font-sans)">S</text>
+      <text x="69" y="45" textAnchor="middle" fontSize="50" fontWeight="200" fill="currentColor" fontFamily="var(--font-sans)">G</text>
+      <ellipse cx="46" cy="27.5" rx="19" ry="22" stroke="var(--color-gold)" strokeWidth="3.2" />
+    </svg>
   );
 }
 

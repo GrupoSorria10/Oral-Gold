@@ -189,7 +189,6 @@ export function Tratamentos() {
 }
 
 export function Estrutura() {
-  const [a, b, c, d] = site.fotos.estrutura;
   return (
     <section id="estrutura" className="relative overflow-hidden bg-ink py-16 sm:py-20">
       <span className="aura -left-40 top-20 h-[28rem] w-[28rem] opacity-25" />
@@ -212,27 +211,25 @@ export function Estrutura() {
         </div>
 
         <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-          {[
-            { src: a, pos: "object-[50%_28%]" },
-            { src: b, pos: "object-[42%_50%]" },
-            { src: c, pos: "object-[72%_60%]" },
-            { src: d, pos: "object-[55%_50%]" },
-          ].map((f, i) => (
-            <li key={f.src} className="deriva">
+          {unidades.map((u, i) => (
+            <li key={u.slug} className="deriva">
               <Surgir atraso={i * 0.08} className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-gold/25 bg-coal">
-                <div className="revela h-full w-full">
-                  <Foto
-                    src={f.src}
-                    alt="Fachada de unidade Studio Oral Gold"
-                    rotulo="fachada"
-                    className={`${f.pos} brightness-[0.82] saturate-[0.9] transition duration-700 group-hover:scale-[1.04] group-hover:brightness-100 group-hover:saturate-100`}
-                  />
-                </div>
-                <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-ink/25" />
-                <span aria-hidden className="pointer-events-none absolute inset-2 rounded-xl border border-gold/20" />
-                <span aria-hidden className="pointer-events-none absolute bottom-4 left-5 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-gold-soft">
-                  Studio Oral Gold
-                </span>
+                <Link href={`/clinicas/${u.slug}/`} className="block h-full w-full" aria-label={`Unidade ${u.nome}, ${u.cidade}`}>
+                  <div className="revela h-full w-full">
+                    <Foto
+                      src={u.foto}
+                      alt={`Fachada da unidade ${u.nome}`}
+                      rotulo={`fachada ${u.nome}`}
+                      className={`${u.posicao ?? ""} brightness-[0.82] saturate-[0.9] transition duration-700 group-hover:scale-[1.04] group-hover:brightness-100 group-hover:saturate-100`}
+                    />
+                  </div>
+                  <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-ink/25" />
+                  <span aria-hidden className="pointer-events-none absolute inset-2 rounded-xl border border-gold/20" />
+                  <span aria-hidden className="pointer-events-none absolute inset-x-5 bottom-4">
+                    <span className="block text-[0.6rem] font-semibold uppercase tracking-[0.26em] text-gold-soft/80">{u.cidade}</span>
+                    <span className="display mt-1 block text-2xl sm:text-3xl">{u.nome}</span>
+                  </span>
+                </Link>
               </Surgir>
             </li>
           ))}
